@@ -30,7 +30,7 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
         ...neostandard({ ts: true, filesTs: tsFiles, noJsx }),
         comments.recommended,
         sonarjs.configs.recommended,
-        // 確認済みのv53のルールを維持し、旧APIをESLint 9・10向けに補完する
+        // 確認済みのv53のルールを維持し、旧APIをESLint 10向けに補完する
         ...fixupConfigRules(unicorn.configs['flat/recommended'])
       ],
       languageOptions: { ecmaVersion: 'latest' },
