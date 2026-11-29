@@ -30,7 +30,6 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
         ...fixupConfigRules(unicorn.configs['flat/recommended'])
       ],
       languageOptions: { ecmaVersion: 'latest' },
-      linterOptions: { reportUnusedDisableDirectives: 'error' },
       rules: {
         // v53の実装がESLint 10のContext APIと互換性を持たず例外になるため無効化
         'unicorn/expiring-todo-comments': 'off',
@@ -55,12 +54,12 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
       }
     },
     {
-      name: '@munierujp/typescript/javascript-docs',
+      name: '@munierujp/typescript/jsdoc',
       files: jsFiles,
       extends: [jsdoc.configs['flat/recommended']]
     },
     {
-      name: '@munierujp/typescript/typescript',
+      name: '@munierujp/typescript/tsdoc',
       files: tsFiles,
       extends: [jsdoc.configs['flat/recommended-tsdoc']],
       plugins: { tsdoc },

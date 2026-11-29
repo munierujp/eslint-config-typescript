@@ -89,7 +89,7 @@ test('checks directive comments and reports unused disables', async () => {
   const unlimited = await lint(linter, '/* eslint-disable */\nconsole.log(1)\n', 'sample.js')
   assert.ok(ruleIds(unlimited).includes('@eslint-community/eslint-comments/no-unlimited-disable'))
   const unused = await lint(linter, '// eslint-disable-next-line no-debugger\nconsole.log(1)\n', 'sample.js')
-  assert.ok(unused.messages.some(message => message.message.includes('Unused eslint-disable')))
+  assert.ok(unused.messages.some(message => message.message.includes('Unused eslint-disable') && message.severity === 1))
 })
 
 test('enables Unicorn and SonarJS checks', async () => {
