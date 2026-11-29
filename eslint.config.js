@@ -1,4 +1,4 @@
-import config from './strict.js'
+import config from './index.js'
 
 export default [
   { ignores: ['coverage/**'] },
