@@ -1,4 +1,15 @@
 import type { Linter } from 'eslint'
 
-declare const config: Linter.Config[]
-export default config
+export interface Options {
+  /** Additional files to which TypeScript and TSDoc rules apply, such as Vue SFCs. */
+  filesTs?: string[]
+  /** Skip JSX-specific configs and the default .jsx/.tsx file patterns. */
+  noJsx?: boolean
+}
+
+/**
+ * Create a flat config. Place framework parser configs after the returned configs.
+ * @param options - File patterns and JSX configuration.
+ * @returns The flat config array.
+ */
+export default function createConfig (options?: Options): Linter.Config[]
