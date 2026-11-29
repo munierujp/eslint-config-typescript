@@ -105,11 +105,10 @@ for (const [version, ESLint] of Object.entries({ 9: ESLint9, 10: ESLint10 })) {
       assert.ok(ruleIds(sonar).includes('sonarjs/no-all-duplicated-branches'))
     })
 
-    test('preserves import ordering and multiline imports', async () => {
+    test('allows imports without enforcing ordering or multiline formatting', async () => {
       const linter = createLinter()
       const result = await lint(linter, "import { z, a } from 'z'\nimport b from 'a'\nconsole.log(z, a, b)\n", 'sample.js')
-      assert.ok(ruleIds(result).includes('import-x/order'))
-      assert.ok(ruleIds(result).includes('import-newlines/enforce'))
+      assert.deepEqual(result.messages, [])
     })
 
     test('accepts CommonJS exports and requires', async () => {
@@ -160,12 +159,11 @@ for (const [version, ESLint] of Object.entries({ 9: ESLint9, 10: ESLint10 })) {
         assert.deepEqual(documented.messages, [])
       })
 
-      test(`${framework}: checks import formatting, directives, Unicorn, and SonarJS`, async () => {
+      test(`${framework}: checks directives, Unicorn, and SonarJS`, async () => {
         const linter = createLinter(await compose())
-        const source = vueSource.replace("const message: string = 'Hello'", "import { b, a } from 'z'\nimport c from 'a'\n/* eslint-enable no-debugger */\nconsole.log(parseInt('10'))\nif (c) { console.log(1) } else { console.log(1) }\nconst message = a + b")
+        const source = vueSource.replace("const message: string = 'Hello'", "/* eslint-enable no-debugger */\nconsole.log(parseInt('10'))\nif (process.argv[2]) { console.log(1) } else { console.log(1) }\nconst message = 1")
         const result = await lint(linter, source, 'components/HelloWorld.vue')
         for (const rule of [
-          'import-newlines/enforce',
           '@eslint-community/eslint-comments/no-unused-enable',
           'unicorn/prefer-number-properties',
           'sonarjs/no-all-duplicated-branches'

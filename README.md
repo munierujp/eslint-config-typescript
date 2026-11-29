@@ -39,11 +39,11 @@ export default createConfig()
 
 Run `npx eslint .`. The config supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` by default. CommonJS syntax is supported in `.cjs` and `.cts` files.
 
-The function returns a flat config array combining neostandard, TypeScript recommended rules, ESLint comment checks, SonarJS, Unicorn, import formatting, and documentation checks. No `tsconfig.json` or `parserOptions.project` is required.
+The function returns a flat config array combining neostandard, TypeScript recommended rules, ESLint comment checks, SonarJS, Unicorn, and documentation checks. No `tsconfig.json` or `parserOptions.project` is required.
 
 JavaScript uses JSDoc's `flat/recommended` preset, while TypeScript uses `flat/recommended-tsdoc` together with `tsdoc/syntax`. The TSDoc preset avoids requiring JSDoc-style type annotations on `@throws`, `@yields`, and `@next`. Documentation diagnostics are warnings.
 
-The config preserves this package's import ordering and multiline import formatting, along with its pragmatic Unicorn and SonarJS exceptions (for example, allowing `forEach` and repeated strings).
+The config preserves this package's pragmatic Unicorn and SonarJS exceptions (for example, allowing `forEach` and repeated strings).
 
 ### Options
 
@@ -138,7 +138,7 @@ This is a breaking configuration change intended for the next major release:
 - Upgrade ESLint to v9 or v10 and check the Node.js and TypeScript requirements above.
 - Remove `@eslint-recommended/eslint-config-typescript` and any plugin dependencies you installed solely for this package. They are no longer peer dependencies.
 - Remove `parserOptions.project` if it was configured solely for this package; the config does not require type information.
-- Rename custom `import/order` overrides to `import-x/order`.
+- Remove overrides for the old import ordering and multiline import rules if they were configured solely for this package; these rules are no longer included.
 - Review diagnostics: the underlying rulesets have changed. Move ignore patterns to a standalone `ignores` config object; `.eslintignore` is not used by flat config.
 
 ## Included packages
@@ -149,10 +149,8 @@ This is a breaking configuration change intended for the next major release:
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/)
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS)
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn)
-- [eslint-plugin-import-x](https://github.com/un-ts/eslint-plugin-import-x)
-- [eslint-plugin-import-newlines](https://github.com/SeinopSys/eslint-plugin-import-newlines)
 
-Unicorn uses the latest major compatible with ESLint 9 and 10. import-newlines is pinned to v1.4.0, whose peer range permits both ESLint versions, and wrapped with [@eslint/compat](https://github.com/eslint/rewrite/tree/main/packages/compat) to support ESLint 10's rule API. Later v1 releases restrict the peer range to ESLint 9 and earlier, while v2 requires ESLint 10.
+Unicorn uses a version compatible with ESLint 9 and 10.
 
 ## Related Packages
 

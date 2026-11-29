@@ -1,10 +1,7 @@
 // @ts-check
 
-import { fixupPluginRules } from '@eslint/compat'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { defineConfig } from 'eslint/config'
-import importNewlines from 'eslint-plugin-import-newlines'
-import importX from 'eslint-plugin-import-x'
 import jsdoc from 'eslint-plugin-jsdoc'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
@@ -36,11 +33,6 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
       ],
       languageOptions: { ecmaVersion: 'latest' },
       linterOptions: { reportUnusedDisableDirectives: 'error' },
-      plugins: {
-        // 旧APIを使う改行ルールをESLint 9・10の両方で利用する
-        'import-newlines': fixupPluginRules(importNewlines),
-        'import-x': importX
-      },
       rules: {
         // ファイル名のケースはものによって異なる（関数はローワーキャメルケース、クラスはアッパーキャメルケースなど）ので無効化
         'unicorn/filename-case': 'off',
@@ -59,15 +51,7 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
         // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
         'unicorn/switch-case-braces': ['error', 'avoid'],
         // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
-        'sonarjs/no-duplicate-string': 'off',
-        // 標準のソートを無効化
-        'sort-imports': 'off',
-        // アルファベット順にソート
-        'import-x/order': ['error', {
-          alphabetize: { order: 'asc', caseInsensitive: true }
-        }],
-        // 項目ごとに改行を強制
-        'import-newlines/enforce': ['error', { items: 1, semi: false }]
+        'sonarjs/no-duplicate-string': 'off'
       }
     },
     {
