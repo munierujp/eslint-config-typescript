@@ -67,7 +67,11 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
       name: '@munierujp/typescript/typescript',
       files: tsFiles,
       extends: [
-        ...tseslint.configs.recommended.map(config => ({ ...config, files: tsFiles })),
+        // 推奨設定の対象拡張子を広げ、filesTsで追加した.vueなどにもTS向けのルール置換を適用する
+        ...tseslint.configs.recommended.map(config => ({
+          ...config,
+          files: tsFiles
+        })),
         jsdoc.configs['flat/recommended-tsdoc']
       ],
       plugins: { tsdoc },
