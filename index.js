@@ -7,10 +7,7 @@ import jsdoc from 'eslint-plugin-jsdoc'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
 import unicorn from 'eslint-plugin-unicorn'
-import {
-  neostandard,
-  plugins
-} from 'neostandard'
+import { neostandard } from 'neostandard'
 
 /**
  * @param {import('./index.d.ts').Options} [options] - 対象ファイルとJSXの設定
@@ -20,7 +17,6 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs}', ...noJsx ? [] : ['**/*.jsx']]
   const tsFiles = ['**/*.{ts,mts,cts}', ...noJsx ? [] : ['**/*.tsx'], ...filesTs]
   const files = [...jsFiles, ...tsFiles]
-  const tseslint = plugins['typescript-eslint']
 
   return defineConfig([
     {
@@ -66,14 +62,7 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
     {
       name: '@munierujp/typescript/typescript',
       files: tsFiles,
-      extends: [
-        // 推奨設定の対象拡張子を広げ、filesTsで追加した.vueなどにもTS向けのルール置換を適用する
-        ...tseslint.configs.recommended.map(config => ({
-          ...config,
-          files: tsFiles
-        })),
-        jsdoc.configs['flat/recommended-tsdoc']
-      ],
+      extends: [jsdoc.configs['flat/recommended-tsdoc']],
       plugins: { tsdoc },
       rules: { 'tsdoc/syntax': 'warn' }
     },
@@ -83,9 +72,7 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
       languageOptions: { sourceType: 'commonjs' },
       rules: {
         // CommonJSファイルではES Modulesへの変換を要求しないので無効化
-        'unicorn/prefer-module': 'off',
-        // CommonJSファイルではrequire()を使うので無効化
-        '@typescript-eslint/no-require-imports': 'off'
+        'unicorn/prefer-module': 'off'
       }
     }
   ])

@@ -145,9 +145,8 @@ for (const [framework, compose] of Object.entries(frameworkConfigs)) {
 
   test(`${framework}: checks TypeScript and TSDoc in Vue scripts`, async () => {
     const linter = createLinter(await compose())
-    const source = vueSource.replace("const message: string = 'Hello'", 'const unused = 1\n/** @notATsdocTag */\nconst message = 1 as any')
+    const source = vueSource.replace("const message: string = 'Hello'", "const unused = 1\n/** @notATsdocTag */\nconst message: string = 'Hello'")
     const result = await lint(linter, source, 'components/HelloWorld.vue')
-    assert.ok(ruleIds(result).includes('@typescript-eslint/no-explicit-any'))
     assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
     assert.ok(ruleIds(result).includes('tsdoc/syntax'))
     const documented = await lint(linter, vueSource.replace("const message: string = 'Hello'", documentedTypeScript.replace('export function', 'function') + "\nconst message = toNumber('1')"), 'components/HelloWorld.vue')
