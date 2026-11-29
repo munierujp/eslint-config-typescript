@@ -19,7 +19,7 @@ export default defineConfig([
   {
     name: '@munierujp/typescript/strict-javascript-docs',
     files: ['**/*.{js,mjs,cjs,jsx}'],
-    extends: [jsdoc.configs['flat/recommended-typescript-flavor-error']]
+    extends: [jsdoc.configs['flat/recommended-error']]
   },
   {
     name: '@munierujp/typescript/strict-type-checked',
@@ -27,7 +27,7 @@ export default defineConfig([
     extends: [
       ...tseslint.configs.strictTypeChecked,
       ...tseslint.configs.stylisticTypeChecked,
-      jsdoc.configs['flat/recommended-typescript-error']
+      jsdoc.configs['flat/recommended-tsdoc-error']
     ],
     languageOptions: {
       parserOptions: { project: false, projectService: true }

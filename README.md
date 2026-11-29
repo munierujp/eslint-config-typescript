@@ -48,7 +48,7 @@ Run `npx eslint .`. Both presets support `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `
 | `@munierujp/eslint-config-typescript` | neostandard, TypeScript recommended rules, ESLint comment checks, SonarJS, Unicorn, import formatting, and documentation checks | No |
 | `@munierujp/eslint-config-typescript/strict` | Everything in the default preset, plus TypeScript strict and stylistic type-checked rules, required explanations for ESLint disable comments, and documentation warnings promoted to errors | Yes, for TypeScript files |
 
-The default preset checks TypeScript syntax without requesting type information. JSDoc is validated with the TypeScript flavor for JavaScript and the TypeScript preset for TypeScript. TSDoc syntax is checked only in TypeScript files.
+The default preset checks TypeScript syntax without requesting type information. JavaScript uses JSDoc's `flat/recommended` preset, while TypeScript uses `flat/recommended-tsdoc` together with `tsdoc/syntax`. The TSDoc preset avoids requiring JSDoc-style type annotations on `@throws`, `@yields`, and `@next`. Documentation diagnostics are warnings in the default preset and errors in `/strict`. TSDoc syntax is checked only in TypeScript files.
 
 Both presets preserve this package's import ordering and multiline import formatting, along with its pragmatic Unicorn and SonarJS exceptions (for example, allowing `forEach` and repeated strings).
 

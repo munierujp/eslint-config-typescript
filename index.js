@@ -52,14 +52,14 @@ export default defineConfig([
   {
     name: '@munierujp/typescript/javascript-docs',
     files: jsFiles,
-    extends: [jsdoc.configs['flat/recommended-typescript-flavor']]
+    extends: [jsdoc.configs['flat/recommended']]
   },
   {
     name: '@munierujp/typescript/typescript',
     files: tsFiles,
     extends: [
       ...tseslint.configs.recommended,
-      jsdoc.configs['flat/recommended-typescript']
+      jsdoc.configs['flat/recommended-tsdoc']
     ],
     plugins: { tsdoc },
     rules: { 'tsdoc/syntax': 'warn' }

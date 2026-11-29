@@ -26,6 +26,20 @@ const lint = async (linter, source, filePath) => {
 
 const ruleIds = result => result.messages.map(message => message.ruleId)
 
+const documentedTypeScript = `/**
+ * Converts a value to a number.
+ * @param value - The value to convert.
+ * @returns The converted value.
+ * @throws When the value is empty.
+ */
+export function toNumber (value: string): number {
+  if (value === '') {
+    throw new Error('The value is empty')
+  }
+  return Number(value)
+}
+`
+
 for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) {
   test(`default lints .${extension} without a tsconfig`, async () => {
     const linter = createLinter(config)
@@ -49,8 +63,17 @@ test('parses JSX and TypeScript syntax', async () => {
   }
 })
 
-test('validates JSDoc types in JavaScript without running TSDoc rules', async () => {
+test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
   const result = await lint(createLinter(config), '/** @type {string} */\nconst message = 1\nconsole.log(message)\n', 'sample.js')
+  assert.deepEqual(result.messages, [])
+  const invalid = await lint(createLinter(config), '/** @type {UnknownType} */\nconst message = 1\nconsole.log(message)\n', 'sample.js')
+  assert.ok(ruleIds(invalid).includes('jsdoc/no-undefined-types'))
+  const missingType = await lint(createLinter(config), '/** @throws When parsing fails. */\nexport const parse = () => {}\n', 'sample.js')
+  assert.ok(ruleIds(missingType).includes('jsdoc/require-throws-type'))
+})
+
+test('accepts TSDoc throws descriptions without JSDoc type annotations', async () => {
+  const result = await lint(createLinter(config), documentedTypeScript, 'sample.ts')
   assert.deepEqual(result.messages, [])
 })
 
@@ -137,6 +160,8 @@ test('strict checks types only in TypeScript files in the consumer project', asy
     const baseline = await lint(normal, source, filePath)
     assert.deepEqual(baseline.messages, [])
   }
+  const documented = await lint(linter, documentedTypeScript, path.join(directory, 'sample-ts.ts'))
+  assert.deepEqual(documented.messages, [])
   const javascript = await lint(linter, "console.log('No tsconfig entry needed')\n", path.join(directory, 'other.js'))
   assert.deepEqual(javascript.messages, [])
 })
