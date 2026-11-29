@@ -3,33 +3,29 @@
 
 # @munierujp/eslint-config-typescript
 
-An ESLint flat config for TypeScript and JavaScript, based on [neostandard](https://github.com/neostandard/neostandard). Works with Vue and Nuxt configs.
+An ESLint flat config for TypeScript and JavaScript based on [neostandard](https://github.com/neostandard/neostandard), with ESLint Comments, JSDoc/TSDoc, SonarJS, and Unicorn v53.
 
 ## Requirements
 
 - Node.js `^22.13.0 || >=24`
 - ESLint `^9.38.0 || ^10.0.0`
-- TypeScript `>=4.8.4 <6.1.0`
+- TypeScript `>=4.8.4 <6.1.0` ([supported range](https://typescript-eslint.io/users/dependency-versions/#typescript))
 
 ## Installation
 
 ```sh
-npm i -D @munierujp/eslint-config-typescript eslint typescript
+npm i -D @munierujp/eslint-config-typescript
+# or
+yarn add -D @munierujp/eslint-config-typescript
+# or
+pnpm add -D @munierujp/eslint-config-typescript
 ```
 
-```sh
-yarn add -D @munierujp/eslint-config-typescript eslint typescript
-```
-
-```sh
-pnpm add -D @munierujp/eslint-config-typescript eslint typescript
-```
-
-The plugins are included as dependencies; you do not need to install them separately.
+Use your existing ESLint and TypeScript installations if they meet the requirements above. Install them separately if missing. Plugins are included.
 
 ## Usage
 
-Create an `eslint.config.mjs` using the [flat config format](https://eslint.org/docs/latest/use/configure/configuration-files):
+In `eslint.config.mjs`:
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
@@ -37,92 +33,33 @@ import createConfig from '@munierujp/eslint-config-typescript'
 export default createConfig()
 ```
 
-Run `npx eslint .`. The config supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` by default. CommonJS syntax is supported in `.cjs` and `.cts` files.
-
-The function returns a flat config array combining neostandard, TypeScript recommended rules, ESLint comment checks, SonarJS, Unicorn, and documentation checks. No `tsconfig.json` or `parserOptions.project` is required.
-
-JavaScript uses JSDoc's `flat/recommended` preset, while TypeScript uses `flat/recommended-tsdoc` together with `tsdoc/syntax`. The TSDoc preset avoids requiring JSDoc-style type annotations on `@throws`, `@yields`, and `@next`. Documentation diagnostics are warnings.
-
-The config preserves this package's pragmatic Unicorn and SonarJS exceptions (for example, allowing `forEach` and repeated strings).
-
-### Options
+Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `filesTs` | `[]` | Additional file patterns for TypeScript, TSDoc, and the shared rules, such as `['**/*.vue']`. Adds to the built-in patterns. |
-| `noJsx` | `false` | Skip JSX-specific configs and the default `.jsx` / `.tsx` file patterns. |
+| `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
+| `noJsx` | `false` | Skip JSX rules and the default `.jsx` / `.tsx` targets. |
 
-For component formats such as `.vue`, combine the result with the framework's parser config **after** this config. `filesTs` extends the rule targets; it does not install a framework parser or Vue template rules. Use `noJsx: true` for Vue SFC projects that do not use JSX.
+Append your own flat configs after `...createConfig()` to override rules or add ignore patterns.
 
-### Nuxt
+### Vue / Nuxt
 
-In a project with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config so that Nuxt's Vue parser, auto-import globals, and framework-specific exceptions take precedence:
+For component formats, place the framework parser config after this config. `filesTs` adds rule targets; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
+
+With [@nuxt/eslint](https://nuxt.com/modules/eslint), keep its default `config.standalone: true` and prepend this config:
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({
-    filesTs: ['**/*.vue'],
-    noJsx: true
-  })
+  ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
 )
 ```
 
-Keep Nuxt's default `config.standalone: true`, which supplies its TypeScript and Vue parser setup. Nuxt's `config.stylistic` and `config.tooling` are disabled by default and can stay disabled because this package supplies formatting and tooling rules. Replace the neostandard, ESLint Comments, SonarJS, JSDoc, and TSDoc configs previously added manually with this function call. Keep project-specific Vue, i18n, and other configs as needed; `prepend()` can take them alongside this config.
+### CommonJS
 
-### Vue with TypeScript
-
-For Vue projects without Nuxt, install the framework parser and configs:
-
-```sh
-npm i -D eslint-plugin-vue vue-eslint-parser typescript-eslint
-```
-
-Then combine them in `eslint.config.mjs`:
-
-```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
-import vue from 'eslint-plugin-vue'
-import tseslint from 'typescript-eslint'
-
-export default [
-  ...createConfig({ filesTs: ['**/*.vue'], noJsx: true }),
-  ...vue.configs['flat/recommended'],
-  {
-    files: ['**/*.vue'],
-    languageOptions: {
-      parserOptions: { parser: tseslint.parser }
-    }
-  }
-]
-```
-
-This keeps `vue-eslint-parser` as the outer parser and uses the TypeScript parser for the SFC's script. See the [Vue plugin guide](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
-
-### Customization
-
-Append overrides after the generated config:
-
-```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
-
-export default [
-  { ignores: ['dist/**', 'coverage/**'] },
-  ...createConfig(),
-  {
-    files: ['**/*.{ts,mts,cts,tsx}'],
-    rules: {
-      'unicorn/no-null': 'off'
-    }
-  }
-]
-```
-
-### CommonJS configuration
-
-On the supported Node.js versions, `eslint.config.cjs` can load the config factory using `require()`:
+In `eslint.config.cjs`:
 
 ```javascript
 const { default: createConfig } = require('@munierujp/eslint-config-typescript')
@@ -130,27 +67,12 @@ const { default: createConfig } = require('@munierujp/eslint-config-typescript')
 module.exports = createConfig()
 ```
 
-### Migrating from v47
+## Migrating from v47
 
-This is a breaking configuration change intended for the next major release:
-
-- Replace `.eslintrc.*` and its `extends` entry with `eslint.config.mjs` as shown above. Import and call the config factory to obtain the flat config array.
-- Upgrade ESLint to v9 or v10 and check the Node.js and TypeScript requirements above.
-- Remove `@eslint-recommended/eslint-config-typescript` and any plugin dependencies you installed solely for this package. They are no longer peer dependencies.
-- Remove `parserOptions.project` if it was configured solely for this package; the config does not require type information.
-- Remove overrides for the old import ordering and multiline import rules if they were configured solely for this package; these rules are no longer included.
-- Review diagnostics: the underlying rulesets have changed. Move ignore patterns to a standalone `ignores` config object; `.eslintignore` is not used by flat config.
-
-## Included packages
-
-- [neostandard](https://github.com/neostandard/neostandard)
-- [@eslint-community/eslint-plugin-eslint-comments](https://eslint-community.github.io/eslint-plugin-eslint-comments/)
-- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc)
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/)
-- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS)
-- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn)
-
-Unicorn uses a version compatible with ESLint 9 and 10.
+- Replace `.eslintrc.*` with `eslint.config.*` and call `createConfig()` as shown above.
+- Remove `@eslint-recommended/eslint-config-typescript` and plugins installed solely for the old config.
+- Type-aware linting and custom import ordering / multiline import rules are no longer included. Remove their overrides if no longer needed.
+- Move `.eslintignore` patterns to a standalone `{ ignores: [...] }` config object.
 
 ## Related Packages
 

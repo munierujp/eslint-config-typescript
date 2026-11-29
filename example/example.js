@@ -1,11 +1,11 @@
 // Try ESLint on this file
 
 /**
- * @param {string} username - user name
+ * @param {string} userName - user name
  * @returns {void}
  */
-const sayHello = (username) => {
-  console.log(`Hello, ${username}`)
+const sayHello = (userName) => {
+  console.log(`Hello, ${userName}`)
 }
 
 const myName = 'Alice'

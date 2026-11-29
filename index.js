@@ -1,5 +1,6 @@
 // @ts-check
 
+import { fixupConfigRules } from '@eslint/compat'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
@@ -29,11 +30,14 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
         ...neostandard({ ts: true, filesTs: tsFiles, noJsx }),
         comments.recommended,
         sonarjs.configs.recommended,
-        unicorn.configs.recommended
+        // 確認済みのv53のルールを維持し、旧APIをESLint 9・10向けに補完する
+        ...fixupConfigRules(unicorn.configs['flat/recommended'])
       ],
       languageOptions: { ecmaVersion: 'latest' },
       linterOptions: { reportUnusedDisableDirectives: 'error' },
       rules: {
+        // v53の実装がESLint 10のContext APIと互換性を持たず例外になるため無効化
+        'unicorn/expiring-todo-comments': 'off',
         // ファイル名のケースはものによって異なる（関数はローワーキャメルケース、クラスはアッパーキャメルケースなど）ので無効化
         'unicorn/filename-case': 'off',
         // Array.prototype.forEach() を使うのは理にかなっているので無効化

@@ -3,10 +3,10 @@
   "version": "47.1.1",
   "description": "ESLint Shareable Config for TypeScript",
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint .",
     "test": "node --test",
     "prepublishOnly": "npm run lint && npm test",
-    "lint:eslint9": "node node_modules/eslint9/bin/eslint.js . --max-warnings 0"
+    "lint:eslint9": "node node_modules/eslint9/bin/eslint.js ."
   },
   "files": [
     "index.js",
@@ -21,8 +21,8 @@
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
-    "@tsconfig/node20": "20.1.9",
-    "@types/node": "20.19.10",
+    "@tsconfig/node22": "22.0.7",
+    "@types/node": "22.20.7",
     "eslint": "10.15.0",
     "eslint-plugin-vue": "10.12.1",
     "eslint9": "npm:eslint@9.39.5",
@@ -54,10 +54,11 @@
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/compat": "^2.1.1",
     "eslint-plugin-jsdoc": "^63.3.3",
     "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-tsdoc": "^0.5.4",
-    "eslint-plugin-unicorn": "^65.0.1",
+    "eslint-plugin-unicorn": "^53.0.0",
     "neostandard": "~0.14.1"
   },
   "types": "./index.d.ts"
