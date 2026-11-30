@@ -44,6 +44,8 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
         'unicorn/prefer-spread': 'off',
         // 一般的に定着しているような略語を省略せずに書くのは冗長なので無効化
         'unicorn/name-replacements': 'off',
+        // 短いブロックコメントやJSDocを1行で書くのは理にかなっているので無効化
+        'unicorn/single-line-block-comment-style': 'off',
         // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
         'unicorn/switch-case-braces': ['error', 'avoid'],
         // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
@@ -68,7 +70,7 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
       // neostandardのmodule指定を上書きし、CommonJSとして解析する
       languageOptions: { sourceType: 'commonjs' },
       rules: {
-        // CommonJSファイルではES Modulesへの変換を要求しないので無効化（v72まで確認済み）
+        // CommonJSファイルではES Modulesへの変換を要求しないので無効化（v73まで確認済み）
         'unicorn/prefer-module': 'off'
       }
     }
