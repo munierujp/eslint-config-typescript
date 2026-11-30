@@ -1,6 +1,5 @@
 // @ts-check
 
-import { fixupConfigRules } from '@eslint/compat'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
@@ -25,18 +24,16 @@ export default function createConfig ({ filesJs = [], filesTs = [], jsx = false 
         ...neostandard({ ts: true, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
         comments.recommended,
         sonarjs.configs.recommended,
-        // 確認済みのv53のルールを維持し、旧APIをESLint 10向けに補完する
-        ...fixupConfigRules(unicorn.configs['flat/recommended'])
+        unicorn.configs.recommended
       ],
       // neostandardのES2022指定を上書きし、ESLintが対応する最新構文を利用可能にする
       languageOptions: { ecmaVersion: 'latest' },
       rules: {
-        // v53の実装がESLint 10のContext APIと互換性を持たず例外になるため無効化
-        'unicorn/expiring-todo-comments': 'off',
+        // Unicornの無効化・調整するルールはv72まで確認済み
         // ファイル名のケースはものによって異なる（関数はローワーキャメルケース、クラスはアッパーキャメルケースなど）ので無効化
         'unicorn/filename-case': 'off',
         // Array.prototype.forEach() を使うのは理にかなっているので無効化
-        'unicorn/no-array-for-each': 'off',
+        'unicorn/no-for-each': 'off',
         // undefinedを明示的に書くのは理にかなっているので無効化
         'unicorn/no-useless-undefined': 'off',
         // 数値を 1_000 のように書くと読みやすいケースもあるもののそうではないケースもあるので無効化
@@ -46,7 +43,7 @@ export default function createConfig ({ filesJs = [], filesTs = [], jsx = false 
         // Array.from() を使うのは理にかなっているので無効化
         'unicorn/prefer-spread': 'off',
         // 一般的に定着しているような略語を省略せずに書くのは冗長なので無効化
-        'unicorn/prevent-abbreviations': 'off',
+        'unicorn/name-replacements': 'off',
         // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
         'unicorn/switch-case-braces': ['error', 'avoid'],
         // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
@@ -71,7 +68,7 @@ export default function createConfig ({ filesJs = [], filesTs = [], jsx = false 
       // neostandardのmodule指定を上書きし、CommonJSとして解析する
       languageOptions: { sourceType: 'commonjs' },
       rules: {
-        // CommonJSファイルではES Modulesへの変換を要求しないので無効化
+        // CommonJSファイルではES Modulesへの変換を要求しないので無効化（v72まで確認済み）
         'unicorn/prefer-module': 'off'
       }
     }

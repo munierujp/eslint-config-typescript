@@ -99,7 +99,7 @@ test('checks directive comments and reports unused disables', async () => {
 
 test('enables Unicorn and SonarJS checks', async () => {
   const linter = createLinter()
-  const unicorn = await lint(linter, 'console.log(parseInt("10"))\n', 'sample.js')
+  const unicorn = await lint(linter, 'console.log(parseFloat("10"))\n', 'sample.js')
   assert.ok(ruleIds(unicorn).includes('unicorn/prefer-number-properties'))
   const sonar = await lint(linter, 'if (process.argv[2]) { console.log(1) } else { console.log(1) }\n', 'sample.js')
   assert.ok(ruleIds(sonar).includes('sonarjs/no-all-duplicated-branches'))
@@ -153,7 +153,7 @@ test('Vue: applies JavaScript and JSDoc rules to additional files', async () => 
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
   const valid = await lint(linter, source, 'components/HelloWorld.vue')
   assert.deepEqual(valid.messages, [])
-  const invalid = await lint(linter, source.replace("const message = 'Hello'", "/** @type {UnknownType} */\nconst unused = 1\nconsole.log(parseInt('10'))\n/** @throws When parsing fails. */\nconst message = 'Hello'"), 'components/HelloWorld.vue')
+  const invalid = await lint(linter, source.replace("const message = 'Hello'", "/** @type {UnknownType} */\nconst unused = 1\nconsole.log(parseFloat('10'))\n/** @throws When parsing fails. */\nconst message = 'Hello'"), 'components/HelloWorld.vue')
   for (const rule of ['no-unused-vars', 'jsdoc/no-undefined-types', 'jsdoc/require-throws-type', 'unicorn/prefer-number-properties']) {
     assert.ok(ruleIds(invalid).includes(rule), JSON.stringify(invalid.messages))
   }
@@ -170,7 +170,7 @@ for (const [framework, compose] of Object.entries(frameworkConfigs)) {
     assert.deepEqual(result.messages, [])
     const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
     assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
-    assert.ok(!Object.keys(resolved.rules).some(id => id.startsWith('react/')))
+    assert.ok(Object.keys(resolved.rules).every(id => !id.startsWith('react/')))
   })
 
   test(`${framework}: checks TypeScript and TSDoc in Vue scripts`, async () => {
@@ -179,13 +179,13 @@ for (const [framework, compose] of Object.entries(frameworkConfigs)) {
     const result = await lint(linter, source, 'components/HelloWorld.vue')
     assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
     assert.ok(ruleIds(result).includes('tsdoc/syntax'))
-    const documented = await lint(linter, vueSource.replace("const message: string = 'Hello'", documentedTypeScript.replace('export function', 'function') + "\nconst message = toNumber('1')"), 'components/HelloWorld.vue')
+    const documented = await lint(linter, vueSource.replace("const message: string = 'Hello'", () => documentedTypeScript.replace('export function', 'function') + "\nconst message = toNumber('1')"), 'components/HelloWorld.vue')
     assert.deepEqual(documented.messages, [])
   })
 
   test(`${framework}: checks directives, Unicorn, and SonarJS`, async () => {
     const linter = createLinter(await compose())
-    const source = vueSource.replace("const message: string = 'Hello'", "/* eslint-enable no-debugger */\nconsole.log(parseInt('10'))\nif (process.argv[2]) { console.log(1) } else { console.log(1) }\nconst message = 1")
+    const source = vueSource.replace("const message: string = 'Hello'", "/* eslint-enable no-debugger */\nconsole.log(parseFloat('10'))\nif (process.argv[2]) { console.log(1) } else { console.log(1) }\nconst message = 1")
     const result = await lint(linter, source, 'components/HelloWorld.vue')
     for (const rule of [
       '@eslint-community/eslint-comments/no-unused-enable',
@@ -213,4 +213,13 @@ test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
   const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
   assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
   assert.equal(resolved.rules['tsdoc/syntax'], undefined)
+})
+test('keeps forEach and abbreviations allowed with Unicorn v72', async () => {
+  const result = await lint(createLinter(), 'const urls = [1, 2]\nurls.forEach(url => console.log(url))\n', 'sample.js')
+  assert.deepEqual(result.messages, [])
+})
+
+test('checks TODO conditions without compatibility fixes', async () => {
+  const result = await lint(createLinter(), '// TODO [>=0.0.0]: Refactor this code.\nconsole.log(1)\n', 'sample.js')
+  assert.ok(ruleIds(result).includes('unicorn/expiring-todo-comments'))
 })
