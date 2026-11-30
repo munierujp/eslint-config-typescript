@@ -129,6 +129,10 @@ TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換え�
 
 neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)・[@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic)・[eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)・[eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise)も使用しています。
 
+## 🚚 v49からの移行
+
+- eslint-plugin-jsdocをv65、eslint-plugin-unicornをv74へ更新しました。同梱する推奨ルールにより既存コードで新しい指摘が出る場合があるため、更新後のlint結果を確認してください。
+
 ## 🚚 v48からの移行
 
 - Node.jsを`^22.22.2 || >=24.15.0`へ更新してください。
