@@ -5,12 +5,12 @@ import createConfig from './index.js'
 export default [
   { ignores: ['coverage/**'] },
   ...createConfig({
-    filesJs: ['example/javascript/**/*.vue'],
-    filesTs: ['example/typescript/**/*.vue']
+    filesJs: ['example/js/**/*.vue'],
+    filesTs: ['example/ts/**/*.vue']
   }),
   ...vue.configs['flat/recommended'],
   {
-    files: ['example/typescript/**/*.vue'],
+    files: ['example/ts/**/*.vue'],
     languageOptions: {
       parserOptions: { parser: plugins['typescript-eslint'].parser }
     }
