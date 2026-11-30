@@ -1,3 +1,7 @@
+<template>
+  <p>{{ message }}</p>
+</template>
+
 <script setup lang="ts">
 /**
  * Creates a greeting.
@@ -8,7 +12,3 @@ const greet = (username: string): string => `Hello, ${username}`
 
 const message = greet('Alice')
 </script>
-
-<template>
-  <p>{{ message }}</p>
-</template>
