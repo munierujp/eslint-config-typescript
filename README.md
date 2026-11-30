@@ -129,6 +129,10 @@ See [`package.json`](package.json) for the current dependency version ranges and
 
 neostandard also includes [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint), [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic), [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n), and [eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise).
 
+## 🚚 Migrating from v49
+
+- eslint-plugin-jsdoc has been upgraded to v65 and eslint-plugin-unicorn to v74. Review lint results after updating, as the included recommended rules may report new issues in existing code.
+
 ## 🚚 Migrating from v48
 
 - Update Node.js to `^22.22.2 || >=24.15.0`.
