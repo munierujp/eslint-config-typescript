@@ -9,7 +9,7 @@ For development, use nvm with `.nvmrc` and Corepack with the npm version pinned 
 ```sh
 nvm install
 nvm use
-npm install --global corepack@0.36.0 --ignore-scripts
+npm install --global corepack --ignore-scripts
 corepack enable npm
 corepack install
 npm ci
