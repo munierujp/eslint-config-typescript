@@ -5,6 +5,7 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test",
+    "typecheck": "tsc",
     "prepublishOnly": "npm run lint && npm test"
   },
   "files": [
