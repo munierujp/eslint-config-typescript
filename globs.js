@@ -1,0 +1,5 @@
+export const GLOB_JS = '**/*.{js,mjs,cjs}'
+export const GLOB_TS = '**/*.{ts,mts,cts}'
+export const GLOB_JSX = '**/*.jsx'
+export const GLOB_TSX = '**/*.tsx'
+export const GLOB_COMMONJS = '**/*.{cjs,cts}'

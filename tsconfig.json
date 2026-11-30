@@ -10,9 +10,12 @@
   "files": [
     "index.js",
     "index.d.ts",
-    "eslint.config.js"
+    "eslint.config.js",
+    "factory.js",
+    "globs.js"
   ],
   "include": [
+    "configs/**/*.js",
     "test/**/*.js",
     "example/**/*"
   ]

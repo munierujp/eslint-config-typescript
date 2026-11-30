@@ -10,7 +10,10 @@
   },
   "files": [
     "index.js",
-    "index.d.ts"
+    "index.d.ts",
+    "factory.js",
+    "configs/",
+    "globs.js"
   ],
   "engines": {
     "node": "^22.22.2 || >=24.15.0"
