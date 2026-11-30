@@ -134,6 +134,10 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 - Type-aware linting and custom import ordering / multiline import rules are no longer included. Remove their overrides if no longer needed.
 - Move `.eslintignore` patterns to a standalone `{ ignores: [...] }` config object.
 
+## 🧑‍💻 Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for npm requirements, dependency policies, and release steps.
+
 ## 🔗 Related Packages
 
 - [@munierujp/eslint-config](https://www.npmjs.com/package/@munierujp/eslint-config)

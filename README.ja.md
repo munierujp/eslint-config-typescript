@@ -134,6 +134,10 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 - 型情報を使う検査と、独自のimport整列・改行ルールは含まれなくなりました。不要になった上書き設定を削除してください。
 - `.eslintignore`のパターンを、単独の`{ ignores: [...] }`設定オブジェクトに移してください。
 
+## 🧑‍💻 開発
+
+npmの要件、依存の管理方針、リリース手順は[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください。
+
 ## 🔗 関連パッケージ
 
 - [@munierujp/eslint-config](https://www.npmjs.com/package/@munierujp/eslint-config)
