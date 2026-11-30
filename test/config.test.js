@@ -231,7 +231,7 @@ test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
   assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
   assert.equal(resolved.rules['tsdoc/syntax'], undefined)
 })
-test('keeps forEach and abbreviations allowed with Unicorn v72', async () => {
+test('keeps forEach and abbreviations allowed with Unicorn v73', async () => {
   const result = await lint(createLinter(), 'const urls = [1, 2]\nurls.forEach(url => console.log(url))\n', 'sample.js')
   assert.deepEqual(result.messages, [])
 })
