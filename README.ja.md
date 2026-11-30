@@ -63,11 +63,11 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 
 `npx eslint .`で実行します。型情報や`tsconfig.json`なしで、標準では`.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`を検査できます。`jsx: true`を指定すると`.jsx`・`.tsx`も対象になります。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。
 
-`files`と`filesTs`は[neostandardの慣習](https://github.com/neostandard/neostandard#configuration-options)に合わせています。JSXは標準では無効です。`createConfig({ jsx: true })`で有効にできます。
+`filesJs`はneostandardの[`files`オプション](https://github.com/neostandard/neostandard#configuration-options)に、`filesTs`は同名のオプションに渡されます。JSXは標準では無効です。`createConfig({ jsx: true })`で有効にできます。
 
 | オプション | デフォルト | 説明 |
 | --- | --- | --- |
-| `files` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
+| `filesJs` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
 | `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
 | `jsx` | `false` | JSXのルールを有効にし、`.jsx`・`.tsx`を対象に追加します。 |
 
@@ -85,7 +85,7 @@ export default [
 
 ### Vue / Nuxt
 
-コンポーネント形式のファイルを扱う場合は、この設定の後にフレームワークのパーサー設定を配置します。JavaScriptのコンポーネントには`files`、TypeScriptのコンポーネントには`filesTs`を指定してください。構文解析やテンプレートの検査はフレームワーク側の設定が提供します。[Vueのパーサー設定](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser)も参照してください。
+コンポーネント形式のファイルを扱う場合は、この設定の後にフレームワークのパーサー設定を配置します。JavaScriptのコンポーネントには`filesJs`、TypeScriptのコンポーネントには`filesTs`を指定してください。構文解析やテンプレートの検査はフレームワーク側の設定が提供します。[Vueのパーサー設定](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser)も参照してください。
 
 JavaScriptのVueプロジェクトで、`eslint-plugin-vue`を導入済みの場合:
 
@@ -94,7 +94,7 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ files: ['**/*.vue'] }),
+  ...createConfig({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
@@ -106,11 +106,11 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ files: ['**/*.vue'] })
+  ...createConfig({ filesJs: ['**/*.vue'] })
 )
 ```
 
-TypeScriptのコンポーネントには、`files`を`filesTs`に置き換えて`createConfig({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `files: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
+TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換えて`createConfig({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `filesJs: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
 
 ## 🧩 使用している設定とプラグイン
 

@@ -13,8 +13,8 @@ import { neostandard } from 'neostandard'
  * @param {import('./index.d.ts').Options} [options] - 対象ファイルとJSXの設定
  * @returns {import('eslint').Linter.Config[]} 利用先の設定と組み合わせるFlat Config
  */
-export default function createConfig ({ files = [], filesTs = [], jsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...jsx ? ['**/*.jsx'] : [], ...files]
+export default function createConfig ({ filesJs = [], filesTs = [], jsx = false } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs}', ...jsx ? ['**/*.jsx'] : [], ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts}', ...jsx ? ['**/*.tsx'] : [], ...filesTs]
 
   return defineConfig([
@@ -22,7 +22,7 @@ export default function createConfig ({ files = [], filesTs = [], jsx = false } 
       name: '@munierujp/typescript/base',
       files: [...jsFiles, ...tsFiles],
       extends: [
-        ...neostandard({ ts: true, files, filesTs: tsFiles, noJsx: !jsx }),
+        ...neostandard({ ts: true, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
         comments.recommended,
         sonarjs.configs.recommended,
         // 確認済みのv53のルールを維持し、旧APIをESLint 10向けに補完する

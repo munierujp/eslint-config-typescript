@@ -147,7 +147,7 @@ const frameworkConfigs = {
 
 test('Vue: applies JavaScript and JSDoc rules to additional files', async () => {
   const linter = createLinter([
-    ...createConfig({ files: ['**/*.vue'] }),
+    ...createConfig({ filesJs: ['**/*.vue'] }),
     ...vue.configs['flat/recommended']
   ])
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
@@ -203,7 +203,7 @@ test('Nuxt keeps page naming exceptions and auto-imported globals', async () => 
 
 test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
   const linter = createLinter(await createConfigForNuxt().prepend(
-    ...createConfig({ files: ['**/*.vue'] })
+    ...createConfig({ filesJs: ['**/*.vue'] })
   ))
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
   const valid = await lint(linter, source, 'components/HelloWorld.vue')

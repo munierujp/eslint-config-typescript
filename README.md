@@ -63,11 +63,11 @@ Other [configuration file formats](https://eslint.org/docs/latest/use/configure/
 
 Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by default; set `jsx: true` to also lint `.jsx` and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
 
-`files` and `filesTs` follow [neostandard's conventions](https://github.com/neostandard/neostandard#configuration-options). JSX is disabled by default; enable it with `createConfig({ jsx: true })`.
+`filesJs` maps to neostandard's [`files` option](https://github.com/neostandard/neostandard#configuration-options); `filesTs` maps to its `filesTs` option. JSX is disabled by default; enable it with `createConfig({ jsx: true })`.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `files` | `[]` | Additional files for JavaScript and JSDoc rules, e.g. `['**/*.vue']`. |
+| `filesJs` | `[]` | Additional files for JavaScript and JSDoc rules, e.g. `['**/*.vue']`. |
 | `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
 | `jsx` | `false` | Enable JSX rules and add `.jsx` / `.tsx` targets. |
 
@@ -85,7 +85,7 @@ export default [
 
 ### Vue / Nuxt
 
-For component formats, place the framework parser config after this config. Use `files` for JavaScript components or `filesTs` for TypeScript components; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
+For component formats, place the framework parser config after this config. Use `filesJs` for JavaScript components or `filesTs` for TypeScript components; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
 
 For a JavaScript Vue project with `eslint-plugin-vue` installed:
 
@@ -94,7 +94,7 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ files: ['**/*.vue'] }),
+  ...createConfig({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
@@ -106,11 +106,11 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ files: ['**/*.vue'] })
+  ...createConfig({ filesJs: ['**/*.vue'] })
 )
 ```
 
-For TypeScript components, replace `files` with `filesTs`: `createConfig({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `files: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
+For TypeScript components, replace `filesJs` with `filesTs`: `createConfig({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
 
 ## 🧩 Included configs and plugins
 
