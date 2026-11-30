@@ -140,10 +140,10 @@ Development uses npm 11.17.0, matching CI. Install it with `npm install --global
 
 The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
 
-Before publishing an unpublished version, explicitly run the checks because `ignore-scripts=true` also skips the automatic `prepublishOnly` hook:
+To publish an unpublished version, use the following command. It explicitly runs lint, tests, and type checking before publication, since `ignore-scripts=true` disables automatic lifecycle hooks:
 
 ```sh
-npm run prepublishOnly && npm publish --access public
+npm run release
 ```
 
 To verify a just-published package in a separate consumer project, exempt it for that installation only: `npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config-typescript @munierujp/eslint-config-typescript@VERSION` (npm 11.17.0). Dependencies of that package still follow the age policy.

@@ -16,6 +16,8 @@ jobs:
     - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with:
         node-version: ${{ matrix.node-version }}
+        # npm更新前のキャッシュ処理で旧npmがdevEnginesの要件に違反するのを防ぐ
+        package-manager-cache: false
     - run: npm install --global npm@11.17.0 --ignore-scripts
     - run: npm ci
     - run: npm run lint

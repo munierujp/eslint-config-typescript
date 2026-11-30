@@ -6,7 +6,7 @@
     "lint": "eslint .",
     "test": "node --test",
     "typecheck": "tsc",
-    "prepublishOnly": "npm run lint && npm test && npm run typecheck"
+    "release": "npm run lint && npm test && npm run typecheck && npm publish --access public"
   },
   "files": [
     "index.js",
@@ -14,6 +14,13 @@
   ],
   "engines": {
     "node": "^22.13.0 || >=24"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.17.0",
+      "onFail": "error"
+    }
   },
   "peerDependencies": {
     "eslint": "^10.4.0",
