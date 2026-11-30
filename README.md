@@ -112,7 +112,7 @@ export default withNuxt().prepend(
 
 For TypeScript components, replace `filesJs` with `filesTs`: `munieru({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
 
-See the [JavaScript Vue example](example/js/HelloWorld.vue) and [TypeScript Vue example](example/ts/HelloWorld.vue). Run `npm run lint` in this repository to check both using [eslint.config.js](eslint.config.js).
+See the [JavaScript Vue example](example/vue/js/example.vue) and [TypeScript Vue example](example/vue/ts/example.vue). Run `npm run lint` in this repository to check both using [eslint.config.js](eslint.config.js).
 
 ## 🧩 Included configs and plugins
 

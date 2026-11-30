@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -- サンプル名をexample.vueに統一するため -->
 <template>
   <p>{{ message }}</p>
 </template>
