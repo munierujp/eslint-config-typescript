@@ -9,7 +9,7 @@ An ESLint flat config for TypeScript and JavaScript based on [neostandard](https
 
 ## ✅ Requirements
 
-- Node.js `^22.13.0 || >=24`
+- Node.js `^22.22.2 || >=24.15.0`
 - ESLint `^10.4.0`
 - TypeScript `>=4.8.4 <6.1.0` ([supported range](https://typescript-eslint.io/users/dependency-versions/#typescript))
 
