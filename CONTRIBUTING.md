@@ -1,6 +1,6 @@
 **English** | [日本語](CONTRIBUTING.ja.md)
 
-# Contributing
+# Contributing Guide
 
 ## 🧑‍💻 Development environment
 
