@@ -1,6 +1,8 @@
 import type { Linter } from 'eslint'
 
 export interface Options {
+  /** Additional files to which JavaScript and JSDoc rules apply, such as Vue SFCs. */
+  files?: string[]
   /** Additional files to which TypeScript and TSDoc rules apply, such as Vue SFCs. */
   filesTs?: string[]
   /** Skip JSX-specific configs and the default .jsx/.tsx file patterns. */

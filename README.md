@@ -3,7 +3,7 @@
 
 # @munierujp/eslint-config-typescript
 
-An ESLint flat config for TypeScript and JavaScript based on [neostandard](https://github.com/neostandard/neostandard), with ESLint Comments, JSDoc/TSDoc, SonarJS, and Unicorn v53.
+An ESLint flat config for TypeScript and JavaScript based on [neostandard](https://github.com/neostandard/neostandard).
 
 ## ✅ Requirements
 
@@ -35,7 +35,9 @@ Use your existing ESLint and TypeScript installations if they meet the requireme
 
 ## 🚀 Usage
 
-In `eslint.config.mjs`:
+### ES modules
+
+In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
@@ -43,20 +45,59 @@ import createConfig from '@munierujp/eslint-config-typescript'
 export default createConfig()
 ```
 
+### CommonJS
+
+In `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`:
+
+```javascript
+const { default: createConfig } = require('@munierujp/eslint-config-typescript')
+
+module.exports = createConfig()
+```
+
+Other [configuration file formats](https://eslint.org/docs/latest/use/configure/configuration-files) are also supported, including TypeScript with ESLint's additional setup.
+
+### Options and customization
+
 Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
+
+Options follow [neostandard's conventions](https://github.com/neostandard/neostandard#configuration-options).
 
 | Option | Default | Description |
 | --- | --- | --- |
+| `files` | `[]` | Additional files for JavaScript and JSDoc rules, e.g. `['**/*.vue']`. |
 | `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
 | `noJsx` | `false` | Skip JSX rules and the default `.jsx` / `.tsx` targets. |
 
 Append your own flat configs after `...createConfig()` to override rules or add ignore patterns.
 
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+
+export default [
+  { ignores: ['dist/**'] },
+  ...createConfig(),
+  { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
+]
+```
+
 ### Vue / Nuxt
 
-For component formats, place the framework parser config after this config. `filesTs` adds rule targets; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
+For component formats, place the framework parser config after this config. Use `files` for JavaScript components or `filesTs` for TypeScript components; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
 
-With [@nuxt/eslint](https://nuxt.com/modules/eslint), keep its default `config.standalone: true` and prepend this config:
+For a JavaScript Vue project with `eslint-plugin-vue` installed:
+
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+import vue from 'eslint-plugin-vue'
+
+export default [
+  ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+  ...vue.configs['flat/recommended']
+]
+```
+
+For TypeScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), keep its default `config.standalone: true` and prepend this config:
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
@@ -67,15 +108,7 @@ export default withNuxt().prepend(
 )
 ```
 
-### CommonJS
-
-In `eslint.config.cjs`:
-
-```javascript
-const { default: createConfig } = require('@munierujp/eslint-config-typescript')
-
-module.exports = createConfig()
-```
+For JavaScript-only Nuxt components, replace `filesTs` with `files`. For mixed projects, use separate patterns for each option (e.g. `files: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
 
 ## 🚚 Migrating from v47
 

@@ -65,6 +65,11 @@ test('parses JSX and TypeScript syntax', async () => {
   }
 })
 
+test('accepts syntax newer than ES2022', async () => {
+  const result = await lint(createLinter(), 'const pattern = /[a&&b]/v\nconsole.log(pattern)\n', 'sample.js')
+  assert.deepEqual(result.messages, [])
+})
+
 test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
   const result = await lint(createLinter(), '/** @type {string} */\nconst message = 1\nconsole.log(message)\n', 'sample.js')
   assert.deepEqual(result.messages, [])
@@ -107,8 +112,13 @@ test('allows imports without enforcing ordering or multiline formatting', async 
 })
 
 test('accepts CommonJS exports and requires', async () => {
-  const result = await lint(createLinter(), "const path = require('node:path')\nmodule.exports = path\n", 'sample.cjs')
-  assert.deepEqual(result.messages, [])
+  for (const extension of ['cjs', 'cts']) {
+    const linter = createLinter()
+    const result = await lint(linter, "const path = require('node:path')\nmodule.exports = path\n", `sample.${extension}`)
+    assert.deepEqual(result.messages, [])
+    const resolved = await linter.calculateConfigForFile(`sample.${extension}`)
+    assert.equal(resolved.languageOptions.sourceType, 'commonjs')
+  }
 })
 
 test('disables JSX without affecting other factory calls', async () => {
@@ -132,6 +142,24 @@ const frameworkConfigs = {
     ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
   )
 }
+
+test('Vue: applies JavaScript and JSDoc rules to additional files', async () => {
+  const linter = createLinter([
+    ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+    ...vue.configs['flat/recommended']
+  ])
+  const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
+  const valid = await lint(linter, source, 'components/HelloWorld.vue')
+  assert.deepEqual(valid.messages, [])
+  const invalid = await lint(linter, source.replace("const message = 'Hello'", "/** @type {UnknownType} */\nconst unused = 1\nconsole.log(parseInt('10'))\n/** @throws When parsing fails. */\nconst message = 'Hello'"), 'components/HelloWorld.vue')
+  for (const rule of ['no-unused-vars', 'jsdoc/no-undefined-types', 'jsdoc/require-throws-type', 'unicorn/prefer-number-properties']) {
+    assert.ok(ruleIds(invalid).includes(rule), JSON.stringify(invalid.messages))
+  }
+  const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
+  assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
+  assert.equal(resolved.rules['tsdoc/syntax'], undefined)
+  assert.equal(resolved.rules['@typescript-eslint/no-unused-vars'], undefined)
+})
 
 for (const [framework, compose] of Object.entries(frameworkConfigs)) {
   test(`${framework}: keeps the Vue parser and tracks script setup template references`, async () => {

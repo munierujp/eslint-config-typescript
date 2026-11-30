@@ -13,22 +13,22 @@ import { neostandard } from 'neostandard'
  * @param {import('./index.d.ts').Options} [options] - 対象ファイルとJSXの設定
  * @returns {import('eslint').Linter.Config[]} 利用先の設定と組み合わせるFlat Config
  */
-export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...noJsx ? [] : ['**/*.jsx']]
+export default function createConfig ({ files = [], filesTs = [], noJsx = false } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs}', ...noJsx ? [] : ['**/*.jsx'], ...files]
   const tsFiles = ['**/*.{ts,mts,cts}', ...noJsx ? [] : ['**/*.tsx'], ...filesTs]
-  const files = [...jsFiles, ...tsFiles]
 
   return defineConfig([
     {
       name: '@munierujp/typescript/base',
-      files,
+      files: [...jsFiles, ...tsFiles],
       extends: [
-        ...neostandard({ ts: true, filesTs: tsFiles, noJsx }),
+        ...neostandard({ ts: true, files, filesTs: tsFiles, noJsx }),
         comments.recommended,
         sonarjs.configs.recommended,
         // 確認済みのv53のルールを維持し、旧APIをESLint 10向けに補完する
         ...fixupConfigRules(unicorn.configs['flat/recommended'])
       ],
+      // neostandardのES2022指定を上書きし、ESLintが対応する最新構文を利用可能にする
       languageOptions: { ecmaVersion: 'latest' },
       rules: {
         // v53の実装がESLint 10のContext APIと互換性を持たず例外になるため無効化
@@ -68,6 +68,7 @@ export default function createConfig ({ filesTs = [], noJsx = false } = {}) {
     {
       name: '@munierujp/typescript/commonjs',
       files: ['**/*.{cjs,cts}'],
+      // neostandardのmodule指定を上書きし、CommonJSとして解析する
       languageOptions: { sourceType: 'commonjs' },
       rules: {
         // CommonJSファイルではES Modulesへの変換を要求しないので無効化
