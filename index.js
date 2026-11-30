@@ -12,7 +12,7 @@ import { neostandard } from 'neostandard'
  * @param {import('./index.d.ts').Options} [options] - 対象ファイルとJSXの設定
  * @returns {import('eslint').Linter.Config[]} 利用先の設定と組み合わせるFlat Config
  */
-export default function createConfig ({ filesJs = [], filesTs = [], jsx = false } = {}) {
+export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs}', ...jsx ? ['**/*.jsx'] : [], ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts}', ...jsx ? ['**/*.tsx'] : [], ...filesTs]
 

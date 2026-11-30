@@ -14,4 +14,4 @@ export interface Options {
  * @param options - File patterns and JSX configuration.
  * @returns The flat config array.
  */
-export default function createConfig (options?: Options): Linter.Config[]
+export function munieru (options?: Options): Linter.Config[]

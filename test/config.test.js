@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import test from 'node:test'
 import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
 import { ESLint } from 'eslint'
 import vue from 'eslint-plugin-vue'
 import { plugins } from 'neostandard'
-import createConfig from '@munierujp/eslint-config-typescript'
+import { munieru } from '@munierujp/eslint-config-typescript'
 
-const createLinter = (overrideConfig = createConfig()) => new ESLint({
+test('exposes munieru as a named export for CommonJS consumers', () => {
+  const config = createRequire(import.meta.url)('@munierujp/eslint-config-typescript')
+  assert.deepEqual(Object.keys(config), ['munieru'])
+  assert.equal(config.munieru, munieru)
+})
+
+const createLinter = (overrideConfig = munieru()) => new ESLint({
   overrideConfigFile: true,
   overrideConfig
 })
@@ -54,7 +61,7 @@ const message: string = 'Hello'
 
 for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) {
   test(`lints .${extension} without a tsconfig${['jsx', 'tsx'].includes(extension) ? ' with JSX enabled' : ' by default'}`, async () => {
-    const linter = createLinter(createConfig({ jsx: ['jsx', 'tsx'].includes(extension) }))
+    const linter = createLinter(munieru({ jsx: ['jsx', 'tsx'].includes(extension) }))
     const valid = await lint(linter, "console.log('Hello')\n", `sample-${extension}.${extension}`)
     assert.deepEqual(valid.messages, [])
 
@@ -64,7 +71,7 @@ for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) 
 }
 
 test('parses JSX and TypeScript syntax', async () => {
-  const linter = createLinter(createConfig({ jsx: true }))
+  const linter = createLinter(munieru({ jsx: true }))
   for (const extension of ['jsx', 'tsx']) {
     const result = await lint(linter, 'const element = <div />\nconsole.log(element)\n', `sample-${extension}.${extension}`)
     assert.deepEqual(result.messages, [])
@@ -132,18 +139,18 @@ test('accepts CommonJS exports and requires', async () => {
 })
 
 test('enables JSX only when requested without affecting other factory calls', async () => {
-  const withJsx = createLinter(createConfig({ jsx: true }))
+  const withJsx = createLinter(munieru({ jsx: true }))
   for (const extension of ['jsx', 'tsx']) {
     const result = await lint(withJsx, 'const element = <div />\nconsole.log(element)\n', `sample.${extension}`)
     assert.deepEqual(result.messages, [])
     assert.equal(await createLinter().calculateConfigForFile(`sample.${extension}`), undefined)
-    assert.equal(await createLinter(createConfig({ jsx: false })).calculateConfigForFile(`sample.${extension}`), undefined)
+    assert.equal(await createLinter(munieru({ jsx: false })).calculateConfigForFile(`sample.${extension}`), undefined)
   }
 })
 
 const frameworkConfigs = {
   Vue: () => [
-    ...createConfig({ filesTs: ['**/*.vue'] }),
+    ...munieru({ filesTs: ['**/*.vue'] }),
     ...vue.configs['flat/recommended'],
     {
       files: ['**/*.vue'],
@@ -151,13 +158,13 @@ const frameworkConfigs = {
     }
   ],
   Nuxt: () => createConfigForNuxt().prepend(
-    ...createConfig({ filesTs: ['**/*.vue'] })
+    ...munieru({ filesTs: ['**/*.vue'] })
   )
 }
 
 test('Vue: applies JavaScript and JSDoc rules to additional files', async () => {
   const linter = createLinter([
-    ...createConfig({ filesJs: ['**/*.vue'] }),
+    ...munieru({ filesJs: ['**/*.vue'] }),
     ...vue.configs['flat/recommended']
   ])
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
@@ -213,7 +220,7 @@ test('Nuxt keeps page naming exceptions and auto-imported globals', async () => 
 
 test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
   const linter = createLinter(await createConfigForNuxt().prepend(
-    ...createConfig({ filesJs: ['**/*.vue'] })
+    ...munieru({ filesJs: ['**/*.vue'] })
   ))
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
   const valid = await lint(linter, source, 'components/HelloWorld.vue')
