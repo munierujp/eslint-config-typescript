@@ -42,9 +42,9 @@ Use your existing ESLint and TypeScript installations if they meet the requireme
 In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 
-export default createConfig()
+export default munieru()
 ```
 
 ### CommonJS
@@ -52,9 +52,9 @@ export default createConfig()
 In `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`:
 
 ```javascript
-const { default: createConfig } = require('@munierujp/eslint-config-typescript')
+const { default: munieru } = require('@munierujp/eslint-config-typescript')
 
-module.exports = createConfig()
+module.exports = munieru()
 ```
 
 Other [configuration file formats](https://eslint.org/docs/latest/use/configure/configuration-files) are also supported, including TypeScript with ESLint's additional setup.
@@ -63,7 +63,7 @@ Other [configuration file formats](https://eslint.org/docs/latest/use/configure/
 
 Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by default; set `jsx: true` to also lint `.jsx` and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
 
-`filesJs` maps to neostandard's [`files` option](https://github.com/neostandard/neostandard#configuration-options); `filesTs` maps to its `filesTs` option. JSX is disabled by default; enable it with `createConfig({ jsx: true })`.
+`filesJs` maps to neostandard's [`files` option](https://github.com/neostandard/neostandard#configuration-options); `filesTs` maps to its `filesTs` option. JSX is disabled by default; enable it with `munieru({ jsx: true })`.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -71,14 +71,14 @@ Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by
 | `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
 | `jsx` | `false` | Enable JSX rules and add `.jsx` / `.tsx` targets. |
 
-Append your own flat configs after `...createConfig()` to override rules or add ignore patterns.
+Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 
 export default [
   { ignores: ['dist/**'] },
-  ...createConfig(),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 ```
@@ -90,11 +90,11 @@ For component formats, place the framework parser config after this config. Use 
 For a JavaScript Vue project with `eslint-plugin-vue` installed:
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ filesJs: ['**/*.vue'] }),
+  ...munieru({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
@@ -102,15 +102,15 @@ export default [
 For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config. Keep the default `eslint.config.standalone: true` in `nuxt.config.*`: it enables Nuxt’s basic JavaScript, TypeScript, and Vue setup, including the Vue parser required by this example.
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ filesJs: ['**/*.vue'] })
+  ...munieru({ filesJs: ['**/*.vue'] })
 )
 ```
 
-For TypeScript components, replace `filesJs` with `filesTs`: `createConfig({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
+For TypeScript components, replace `filesJs` with `filesTs`: `munieru({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
 
 ## 🧩 Included configs and plugins
 
@@ -127,7 +127,7 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 
 ## 🚚 Migrating from v47
 
-- Replace `.eslintrc.*` with `eslint.config.*` and call `createConfig()` as shown above.
+- Replace `.eslintrc.*` with `eslint.config.*` and call `munieru()` as shown above.
 - Remove `@eslint-recommended/eslint-config-typescript` and plugins installed solely for the old config.
 - Type-aware linting and custom import ordering / multiline import rules are no longer included. Remove their overrides if no longer needed.
 - Move `.eslintignore` patterns to a standalone `{ ignores: [...] }` config object.

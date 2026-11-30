@@ -42,9 +42,9 @@ pnpm add -D @munierujp/eslint-config-typescript
 `eslint.config.js`（`"type": "module"`の場合）または`eslint.config.mjs`に記述します。
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 
-export default createConfig()
+export default munieru()
 ```
 
 ### CommonJS
@@ -52,9 +52,9 @@ export default createConfig()
 `eslint.config.js`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cjs`に記述します。
 
 ```javascript
-const { default: createConfig } = require('@munierujp/eslint-config-typescript')
+const { default: munieru } = require('@munierujp/eslint-config-typescript')
 
-module.exports = createConfig()
+module.exports = munieru()
 ```
 
 ESLintで追加の準備を行った場合のTypeScript形式など、その他の[設定ファイル形式](https://eslint.org/docs/latest/use/configure/configuration-files)も利用できます。
@@ -63,7 +63,7 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 
 `npx eslint .`で実行します。型情報や`tsconfig.json`なしで、標準では`.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`を検査できます。`jsx: true`を指定すると`.jsx`・`.tsx`も対象になります。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。
 
-`filesJs`はneostandardの[`files`オプション](https://github.com/neostandard/neostandard#configuration-options)に、`filesTs`は同名のオプションに渡されます。JSXは標準では無効です。`createConfig({ jsx: true })`で有効にできます。
+`filesJs`はneostandardの[`files`オプション](https://github.com/neostandard/neostandard#configuration-options)に、`filesTs`は同名のオプションに渡されます。JSXは標準では無効です。`munieru({ jsx: true })`で有効にできます。
 
 | オプション | デフォルト | 説明 |
 | --- | --- | --- |
@@ -71,14 +71,14 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 | `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
 | `jsx` | `false` | JSXのルールを有効にし、`.jsx`・`.tsx`を対象に追加します。 |
 
-ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...createConfig()`の後に配置してください。
+ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 
 export default [
   { ignores: ['dist/**'] },
-  ...createConfig(),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 ```
@@ -90,11 +90,11 @@ export default [
 JavaScriptのVueプロジェクトで、`eslint-plugin-vue`を導入済みの場合:
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ filesJs: ['**/*.vue'] }),
+  ...munieru({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
@@ -102,15 +102,15 @@ export default [
 JavaScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、この設定を先頭に追加します。`nuxt.config.*`の`eslint.config.standalone`は標準の`true`を維持してください。Nuxt側のJavaScript・TypeScript・Vueの基本設定を有効にするオプションで、この例に必要なVue用パーサーも含まれています。
 
 ```javascript
-import createConfig from '@munierujp/eslint-config-typescript'
+import munieru from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ filesJs: ['**/*.vue'] })
+  ...munieru({ filesJs: ['**/*.vue'] })
 )
 ```
 
-TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換えて`createConfig({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `filesJs: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
+TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換えて`munieru({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `filesJs: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
 
 ## 🧩 使用している設定とプラグイン
 
@@ -127,7 +127,7 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 
 ## 🚚 v47からの移行
 
-- `.eslintrc.*`を`eslint.config.*`に置き換え、上記の例のように`createConfig()`を呼び出してください。
+- `.eslintrc.*`を`eslint.config.*`に置き換え、上記の例のように`munieru()`を呼び出してください。
 - `@eslint-recommended/eslint-config-typescript`と、旧設定のためだけに導入していたプラグインを削除してください。
 - 型情報を使う検査と、独自のimport整列・改行ルールは含まれなくなりました。不要になった上書き設定を削除してください。
 - `.eslintignore`のパターンを、単独の`{ ignores: [...] }`設定オブジェクトに移してください。
