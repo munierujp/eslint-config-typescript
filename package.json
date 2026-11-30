@@ -15,11 +15,12 @@
   "engines": {
     "node": "^22.13.0 || >=24"
   },
+  "packageManager": "npm@11.17.0",
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": ">=11.17.0",
-      "onFail": "warn"
+      "version": "11.17.0",
+      "onFail": "error"
     }
   },
   "peerDependencies": {

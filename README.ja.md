@@ -136,7 +136,16 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 
 ## 🧑‍💻 開発
 
-開発用npmは11.17.0以上を推奨します。古いバージョンは警告にとどめ、利用を許容します。CIは各Node.jsに同梱されたnpmを使用します。公開後7日間の待機期間にはnpm 11.10.0以上が必要で、古いnpmでは適用されません。
+開発時は、nvmで`.nvmrc`のNode.jsを選択し、Corepackで`package.json`に固定したnpmを使用します。Node.jsの選択後にCorepackを準備してください。
+
+```sh
+npm install --global corepack@0.36.0 --ignore-scripts
+corepack enable npm
+corepack install
+npm ci
+```
+
+Corepackが`packageManager`に指定したnpm 11.17.0を選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIもNode.js 22・24・26で同じ準備を行います。このツールの指定はこのリポジトリの開発用で、パッケージをインストールする利用先には適用されません。
 
 このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
 

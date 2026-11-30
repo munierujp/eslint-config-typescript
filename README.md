@@ -136,7 +136,16 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 
 ## 🧑‍💻 Development
 
-npm 11.17.0 or later is recommended for development; older versions produce a warning and remain usable. CI uses the npm bundled with each Node.js version. The seven-day release-age policy requires npm 11.10.0 or later and is not enforced by older npm versions.
+For development, use nvm with `.nvmrc` and Corepack with the npm version pinned in `package.json`. Set up Corepack after selecting Node.js:
+
+```sh
+npm install --global corepack@0.36.0 --ignore-scripts
+corepack enable npm
+corepack install
+npm ci
+```
+
+Corepack selects npm 11.17.0 from `packageManager`; `devEngines` rejects a different npm version. CI uses the same setup on Node.js 22, 24, and 26. These toolchain settings apply to development of this repository, not projects that install this package.
 
 The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
 
