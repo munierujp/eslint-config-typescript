@@ -136,7 +136,17 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 
 ## 🧑‍💻 開発
 
-npmの要件、依存の管理方針、リリース手順は[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください。
+開発用npmはCIと同じ11.17.0を使用します。`npm install --global npm@11.17.0 --ignore-scripts`で導入できます。`min-release-age`にはnpm 11.10.0以上が必要です。
+
+このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
+
+`ignore-scripts=true`では`prepublishOnly`も自動実行されないため、未公開のバージョンを公開するときは明示的に検証します。
+
+```sh
+npm run prepublishOnly && npm publish --access public
+```
+
+公開直後のパッケージを別の利用先プロジェクトで検証するときは、そのインストールだけ対象パッケージを待機期間から除外します: `npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config-typescript @munierujp/eslint-config-typescript@VERSION`（npm 11.17.0）。対象パッケージが依存するパッケージには引き続き待機期間が適用されます。
 
 ## 🔗 関連パッケージ
 
