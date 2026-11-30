@@ -11,12 +11,22 @@ const createLinter = (overrideConfig = createConfig()) => new ESLint({
   overrideConfig
 })
 
+/**
+ * @param {ESLint} linter - The configured linter.
+ * @param {string} source - The source to lint.
+ * @param {string} filePath - The file path used to select configs.
+ * @returns {Promise<import('eslint').ESLint.LintResult>} The lint result.
+ */
 const lint = async (linter, source, filePath) => {
   const [result] = await linter.lintText(source, { filePath })
   assert.equal(result.fatalErrorCount, 0, JSON.stringify(result.messages))
   return result
 }
 
+/**
+ * @param {import('eslint').ESLint.LintResult} result - The lint result.
+ * @returns {(string | null)[]} The reported rule IDs.
+ */
 const ruleIds = result => result.messages.map(message => message.ruleId)
 
 const documentedTypeScript = `/**
