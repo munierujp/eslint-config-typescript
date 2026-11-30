@@ -136,7 +136,7 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 
 ## 🧑‍💻 開発
 
-開発用npmはCIと同じ11.17.0を使用します。`npm install --global npm@11.17.0 --ignore-scripts`で導入できます。`min-release-age`にはnpm 11.10.0以上が必要です。
+開発用npmは11.17.0以上を推奨します。古いバージョンは警告にとどめ、利用を許容します。CIは各Node.jsに同梱されたnpmを使用します。公開後7日間の待機期間にはnpm 11.10.0以上が必要で、古いnpmでは適用されません。
 
 このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
 

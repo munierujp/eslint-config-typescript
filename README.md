@@ -136,7 +136,7 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 
 ## 🧑‍💻 Development
 
-Development uses npm 11.17.0, matching CI. Install it with `npm install --global npm@11.17.0 --ignore-scripts`. The `min-release-age` setting requires npm 11.10.0 or later.
+npm 11.17.0 or later is recommended for development; older versions produce a warning and remain usable. CI uses the npm bundled with each Node.js version. The seven-day release-age policy requires npm 11.10.0 or later and is not enforced by older npm versions.
 
 The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
 
