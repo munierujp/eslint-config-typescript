@@ -42,7 +42,7 @@ Use your existing ESLint and TypeScript installations if they meet the requireme
 In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
 
 ```javascript
-import munieru from '@munierujp/eslint-config-typescript'
+import { munieru } from '@munierujp/eslint-config-typescript'
 
 export default munieru()
 ```
@@ -52,7 +52,7 @@ export default munieru()
 In `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`:
 
 ```javascript
-const { default: munieru } = require('@munierujp/eslint-config-typescript')
+const { munieru } = require('@munierujp/eslint-config-typescript')
 
 module.exports = munieru()
 ```
@@ -74,7 +74,7 @@ Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
 
 ```javascript
-import munieru from '@munierujp/eslint-config-typescript'
+import { munieru } from '@munierujp/eslint-config-typescript'
 
 export default [
   { ignores: ['dist/**'] },
@@ -90,7 +90,7 @@ For component formats, place the framework parser config after this config. Use 
 For a JavaScript Vue project with `eslint-plugin-vue` installed:
 
 ```javascript
-import munieru from '@munierujp/eslint-config-typescript'
+import { munieru } from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
@@ -102,7 +102,7 @@ export default [
 For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config. Keep the default `eslint.config.standalone: true` in `nuxt.config.*`: it enables Nuxt’s basic JavaScript, TypeScript, and Vue setup, including the Vue parser required by this example.
 
 ```javascript
-import munieru from '@munierujp/eslint-config-typescript'
+import { munieru } from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
@@ -133,6 +133,10 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 - Remove `@eslint-recommended/eslint-config-typescript` and plugins installed solely for the old config.
 - Type-aware linting and custom import ordering / multiline import rules are no longer included. Remove their overrides if no longer needed.
 - Move `.eslintignore` patterns to a standalone `{ ignores: [...] }` config object.
+
+## 🧑‍💻 Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, checks, and release steps.
 
 ## 🔗 Related Packages
 

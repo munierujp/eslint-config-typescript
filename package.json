@@ -1,12 +1,12 @@
 {
   "name": "@munierujp/eslint-config-typescript",
-  "version": "47.1.1",
+  "version": "48.0.0",
   "description": "ESLint Shareable Config for TypeScript",
   "scripts": {
     "lint": "eslint .",
     "test": "node --test",
     "typecheck": "tsc",
-    "prepublishOnly": "npm run lint && npm test"
+    "release": "npm run lint && npm test && npm run typecheck && npm publish --access public"
   },
   "files": [
     "index.js",
@@ -14,6 +14,14 @@
   ],
   "engines": {
     "node": "^22.13.0 || >=24"
+  },
+  "packageManager": "npm@11.17.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.17.0",
+      "onFail": "error"
+    }
   },
   "peerDependencies": {
     "eslint": "^10.4.0",
