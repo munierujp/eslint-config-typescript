@@ -43,8 +43,8 @@ const message: string = 'Hello'
 `
 
 for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) {
-  test(`default lints .${extension} without a tsconfig`, async () => {
-    const linter = createLinter()
+  test(`lints .${extension} without a tsconfig${['jsx', 'tsx'].includes(extension) ? ' with JSX enabled' : ' by default'}`, async () => {
+    const linter = createLinter(createConfig({ jsx: ['jsx', 'tsx'].includes(extension) }))
     const valid = await lint(linter, "console.log('Hello')\n", `sample-${extension}.${extension}`)
     assert.deepEqual(valid.messages, [])
 
@@ -54,7 +54,7 @@ for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) 
 }
 
 test('parses JSX and TypeScript syntax', async () => {
-  const linter = createLinter()
+  const linter = createLinter(createConfig({ jsx: true }))
   for (const extension of ['jsx', 'tsx']) {
     const result = await lint(linter, 'const element = <div />\nconsole.log(element)\n', `sample-${extension}.${extension}`)
     assert.deepEqual(result.messages, [])
@@ -121,17 +121,19 @@ test('accepts CommonJS exports and requires', async () => {
   }
 })
 
-test('disables JSX without affecting other factory calls', async () => {
-  const withoutJsx = createLinter(createConfig({ noJsx: true }))
-  assert.equal(await withoutJsx.calculateConfigForFile('sample.jsx'), undefined)
-  assert.equal(await withoutJsx.calculateConfigForFile('sample.tsx'), undefined)
-  const result = await lint(createLinter(), 'const element = <div />\nconsole.log(element)\n', 'sample.tsx')
-  assert.deepEqual(result.messages, [])
+test('enables JSX only when requested without affecting other factory calls', async () => {
+  const withJsx = createLinter(createConfig({ jsx: true }))
+  for (const extension of ['jsx', 'tsx']) {
+    const result = await lint(withJsx, 'const element = <div />\nconsole.log(element)\n', `sample.${extension}`)
+    assert.deepEqual(result.messages, [])
+    assert.equal(await createLinter().calculateConfigForFile(`sample.${extension}`), undefined)
+    assert.equal(await createLinter(createConfig({ jsx: false })).calculateConfigForFile(`sample.${extension}`), undefined)
+  }
 })
 
 const frameworkConfigs = {
   Vue: () => [
-    ...createConfig({ filesTs: ['**/*.vue'], noJsx: true }),
+    ...createConfig({ filesTs: ['**/*.vue'] }),
     ...vue.configs['flat/recommended'],
     {
       files: ['**/*.vue'],
@@ -139,13 +141,13 @@ const frameworkConfigs = {
     }
   ],
   Nuxt: () => createConfigForNuxt().prepend(
-    ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
+    ...createConfig({ filesTs: ['**/*.vue'] })
   )
 }
 
 test('Vue: applies JavaScript and JSDoc rules to additional files', async () => {
   const linter = createLinter([
-    ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+    ...createConfig({ files: ['**/*.vue'] }),
     ...vue.configs['flat/recommended']
   ])
   const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
@@ -197,4 +199,18 @@ test('Nuxt keeps page naming exceptions and auto-imported globals', async () => 
   const linter = createLinter(await frameworkConfigs.Nuxt())
   const result = await lint(linter, vueSource.replace("const message: string = 'Hello'", "const message = ref('Hello')"), 'pages/index.vue')
   assert.deepEqual(result.messages, [])
+})
+
+test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
+  const linter = createLinter(await createConfigForNuxt().prepend(
+    ...createConfig({ files: ['**/*.vue'] })
+  ))
+  const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
+  const valid = await lint(linter, source, 'components/HelloWorld.vue')
+  assert.deepEqual(valid.messages, [])
+  const invalid = await lint(linter, source.replace('const message', '/** @type {UnknownType} */\nconst message'), 'components/HelloWorld.vue')
+  assert.ok(ruleIds(invalid).includes('jsdoc/no-undefined-types'))
+  const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
+  assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
+  assert.equal(resolved.rules['tsdoc/syntax'], undefined)
 })

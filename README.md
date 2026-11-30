@@ -61,15 +61,15 @@ Other [configuration file formats](https://eslint.org/docs/latest/use/configure/
 
 ## ⚙️ Options and customization
 
-Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
+Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by default; set `jsx: true` to also lint `.jsx` and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
 
-Options follow [neostandard's conventions](https://github.com/neostandard/neostandard#configuration-options).
+`files` and `filesTs` follow [neostandard's conventions](https://github.com/neostandard/neostandard#configuration-options). JSX is disabled by default; enable it with `createConfig({ jsx: true })`.
 
 | Option | Default | Description |
 | --- | --- | --- |
 | `files` | `[]` | Additional files for JavaScript and JSDoc rules, e.g. `['**/*.vue']`. |
 | `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
-| `noJsx` | `false` | Skip JSX rules and the default `.jsx` / `.tsx` targets. |
+| `jsx` | `false` | Enable JSX rules and add `.jsx` / `.tsx` targets. |
 
 Append your own flat configs after `...createConfig()` to override rules or add ignore patterns.
 
@@ -94,23 +94,23 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+  ...createConfig({ files: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
 
-For TypeScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), keep its default `config.standalone: true` and prepend this config:
+For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config. Keep the default `eslint.config.standalone: true` in `nuxt.config.*`: it enables Nuxt’s basic JavaScript, TypeScript, and Vue setup, including the Vue parser required by this example.
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
+  ...createConfig({ files: ['**/*.vue'] })
 )
 ```
 
-For JavaScript-only Nuxt components, replace `filesTs` with `files`. For mixed projects, use separate patterns for each option (e.g. `files: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
+For TypeScript components, replace `files` with `filesTs`: `createConfig({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `files: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
 
 ## 🚚 Migrating from v47
 

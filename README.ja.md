@@ -61,15 +61,15 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 
 ## ⚙️ オプションとカスタマイズ
 
-`npx eslint .`で実行します。型情報や`tsconfig.json`なしで、`.js`・`.mjs`・`.cjs`・`.jsx`・`.ts`・`.mts`・`.cts`・`.tsx`を検査できます。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。
+`npx eslint .`で実行します。型情報や`tsconfig.json`なしで、標準では`.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`を検査できます。`jsx: true`を指定すると`.jsx`・`.tsx`も対象になります。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。
 
-オプションは[neostandardの慣習](https://github.com/neostandard/neostandard#configuration-options)に合わせています。
+`files`と`filesTs`は[neostandardの慣習](https://github.com/neostandard/neostandard#configuration-options)に合わせています。JSXは標準では無効です。`createConfig({ jsx: true })`で有効にできます。
 
 | オプション | デフォルト | 説明 |
 | --- | --- | --- |
 | `files` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
 | `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
-| `noJsx` | `false` | JSXのルールと、標準の対象である`.jsx`・`.tsx`を除外します。 |
+| `jsx` | `false` | JSXのルールを有効にし、`.jsx`・`.tsx`を対象に追加します。 |
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...createConfig()`の後に配置してください。
 
@@ -94,23 +94,23 @@ import createConfig from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
 export default [
-  ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+  ...createConfig({ files: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
 ```
 
-TypeScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、標準の`config.standalone: true`を維持し、この設定を先頭に追加します。
+JavaScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、この設定を先頭に追加します。`nuxt.config.*`の`eslint.config.standalone`は標準の`true`を維持してください。Nuxt側のJavaScript・TypeScript・Vueの基本設定を有効にするオプションで、この例に必要なVue用パーサーも含まれています。
 
 ```javascript
 import createConfig from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt().prepend(
-  ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
+  ...createConfig({ files: ['**/*.vue'] })
 )
 ```
 
-NuxtのコンポーネントをJavaScriptのみで記述している場合は、`filesTs`を`files`に置き換えてください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `files: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
+TypeScriptのコンポーネントには、`files`を`filesTs`に置き換えて`createConfig({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `files: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
 
 ## 🚚 v47からの移行
 
