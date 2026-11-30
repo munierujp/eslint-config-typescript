@@ -127,6 +127,13 @@ TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換え�
 
 neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)・[@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic)・[eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)・[eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise)も使用しています。
 
+## 🚚 v48からの移行
+
+- Node.jsを`^22.22.2 || >=24.15.0`へ更新してください。
+- デフォルトインポートをnamed exportへ変更してください: `import { munieru } from '@munierujp/eslint-config-typescript'`。
+- CommonJSでは`const { munieru } = require('@munierujp/eslint-config-typescript')`を使用してください。
+- eslint-plugin-jsdoc v64とeslint-plugin-unicorn v73により、同梱する推奨ルールが更新されるため、更新後のlint結果を確認してください。
+
 ## 🚚 v47からの移行
 
 - `.eslintrc.*`を`eslint.config.*`に置き換え、上記の例のように`munieru()`を呼び出してください。
