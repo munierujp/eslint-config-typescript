@@ -1,3 +1,5 @@
+**English** | [日本語](README.ja.md)
+
 [![npm version](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript.svg)](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript)
 [![lint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml)
 
@@ -33,7 +35,7 @@ pnpm add -D @munierujp/eslint-config-typescript
 
 Use your existing ESLint and TypeScript installations if they meet the requirements above. Install them separately if missing. Plugins are included.
 
-## 🚀 Usage
+## 📖 Usage
 
 ### ES modules
 
@@ -57,7 +59,7 @@ module.exports = createConfig()
 
 Other [configuration file formats](https://eslint.org/docs/latest/use/configure/configuration-files) are also supported, including TypeScript with ESLint's additional setup.
 
-### Options and customization
+## ⚙️ Options and customization
 
 Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` without type information or a `tsconfig.json`. JSDoc checks apply to JavaScript; TSDoc-compatible checks apply to TypeScript. Documentation issues are warnings.
 

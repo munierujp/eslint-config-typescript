@@ -1,0 +1,124 @@
+[English](README.md) | **日本語**
+
+[![npm version](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript.svg)](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript)
+[![lint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml)
+
+# @munierujp/eslint-config-typescript
+
+[neostandard](https://github.com/neostandard/neostandard)をベースにした、TypeScriptとJavaScript向けのESLint Flat Configです。
+
+## ✅ 動作要件
+
+- Node.js `^22.13.0 || >=24`
+- ESLint `^10.0.0`
+- TypeScript `>=4.8.4 <6.1.0`（[対応範囲](https://typescript-eslint.io/users/dependency-versions/#typescript)）
+
+## ⬇️ インストール
+
+npm:
+
+```sh
+npm i -D @munierujp/eslint-config-typescript
+```
+
+Yarn:
+
+```sh
+yarn add -D @munierujp/eslint-config-typescript
+```
+
+pnpm:
+
+```sh
+pnpm add -D @munierujp/eslint-config-typescript
+```
+
+既存のESLintとTypeScriptが上記の要件を満たしていれば、そのまま利用できます。未導入の場合は別途インストールしてください。プラグインはこのパッケージに含まれています。
+
+## 📖 使い方
+
+### ES Modules
+
+`eslint.config.js`（`"type": "module"`の場合）または`eslint.config.mjs`に記述します。
+
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+
+export default createConfig()
+```
+
+### CommonJS
+
+`eslint.config.js`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cjs`に記述します。
+
+```javascript
+const { default: createConfig } = require('@munierujp/eslint-config-typescript')
+
+module.exports = createConfig()
+```
+
+ESLintで追加の準備を行った場合のTypeScript形式など、その他の[設定ファイル形式](https://eslint.org/docs/latest/use/configure/configuration-files)も利用できます。
+
+## ⚙️ オプションとカスタマイズ
+
+`npx eslint .`で実行します。型情報や`tsconfig.json`なしで、`.js`・`.mjs`・`.cjs`・`.jsx`・`.ts`・`.mts`・`.cts`・`.tsx`を検査できます。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。
+
+オプションは[neostandardの慣習](https://github.com/neostandard/neostandard#configuration-options)に合わせています。
+
+| オプション | デフォルト | 説明 |
+| --- | --- | --- |
+| `files` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
+| `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
+| `noJsx` | `false` | JSXのルールと、標準の対象である`.jsx`・`.tsx`を除外します。 |
+
+ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...createConfig()`の後に配置してください。
+
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+
+export default [
+  { ignores: ['dist/**'] },
+  ...createConfig(),
+  { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
+]
+```
+
+### Vue / Nuxt
+
+コンポーネント形式のファイルを扱う場合は、この設定の後にフレームワークのパーサー設定を配置します。JavaScriptのコンポーネントには`files`、TypeScriptのコンポーネントには`filesTs`を指定してください。構文解析やテンプレートの検査はフレームワーク側の設定が提供します。[Vueのパーサー設定](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser)も参照してください。
+
+JavaScriptのVueプロジェクトで、`eslint-plugin-vue`を導入済みの場合:
+
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+import vue from 'eslint-plugin-vue'
+
+export default [
+  ...createConfig({ files: ['**/*.vue'], noJsx: true }),
+  ...vue.configs['flat/recommended']
+]
+```
+
+TypeScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、標準の`config.standalone: true`を維持し、この設定を先頭に追加します。
+
+```javascript
+import createConfig from '@munierujp/eslint-config-typescript'
+import withNuxt from './.nuxt/eslint.config.mjs'
+
+export default withNuxt().prepend(
+  ...createConfig({ filesTs: ['**/*.vue'], noJsx: true })
+)
+```
+
+NuxtのコンポーネントをJavaScriptのみで記述している場合は、`filesTs`を`files`に置き換えてください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `files: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
+
+## 🚚 v47からの移行
+
+- `.eslintrc.*`を`eslint.config.*`に置き換え、上記の例のように`createConfig()`を呼び出してください。
+- `@eslint-recommended/eslint-config-typescript`と、旧設定のためだけに導入していたプラグインを削除してください。
+- 型情報を使う検査と、独自のimport整列・改行ルールは含まれなくなりました。不要になった上書き設定を削除してください。
+- `.eslintignore`のパターンを、単独の`{ ignores: [...] }`設定オブジェクトに移してください。
+
+## 🔗 関連パッケージ
+
+- [@munierujp/eslint-config](https://www.npmjs.com/package/@munierujp/eslint-config)
