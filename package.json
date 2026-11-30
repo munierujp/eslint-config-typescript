@@ -3,28 +3,29 @@
   "version": "47.1.1",
   "description": "ESLint Shareable Config for TypeScript",
   "scripts": {
-    "lint": "eslint '**/*.{js,mjs,cjs,ts,mts,cts}'",
-    "prepublishOnly": "npm run lint"
+    "lint": "eslint .",
+    "test": "node --test",
+    "prepublishOnly": "npm run lint && npm test"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^22.13.0 || >=24"
   },
   "peerDependencies": {
-    "@eslint-recommended/eslint-config-typescript": "^50.0.0",
-    "eslint": "^8.23.1",
-    "eslint-plugin-import-newlines": "^1.2.0",
-    "typescript": "*"
+    "eslint": "^10.4.0",
+    "typescript": ">=4.8.4 <6.1.0"
   },
   "devDependencies": {
-    "@eslint-recommended/eslint-config-typescript": "50.1.0",
-    "@tsconfig/node20": "20.1.9",
-    "@types/node": "20.19.10",
-    "eslint": "8.57.1",
-    "eslint-plugin-import-newlines": "1.4.1",
-    "typescript": "6.0.3"
+    "@nuxt/eslint-config": "1.17.0",
+    "@tsconfig/node22": "22.0.7",
+    "@types/node": "22.20.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-vue": "10.12.1",
+    "typescript": "6.0.3",
+    "vue-eslint-parser": "10.4.2"
   },
   "repository": {
     "type": "git",
@@ -41,5 +42,21 @@
     "eslint",
     "eslintconfig",
     "typescript"
-  ]
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "eslint-plugin-jsdoc": "^63.3.3",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "eslint-plugin-unicorn": "^72.0.0",
+    "neostandard": "~0.14.1"
+  },
+  "types": "./index.d.ts"
 }
