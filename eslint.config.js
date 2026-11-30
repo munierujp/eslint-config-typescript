@@ -10,13 +10,6 @@ export default [
   }),
   ...vue.configs['flat/recommended'],
   {
-    files: ['example/vue/**/example.vue'],
-    rules: {
-      // サンプルはexample.vueに統一するため、複数単語のコンポーネント名を要求しない
-      'vue/multi-word-component-names': 'off'
-    }
-  },
-  {
     files: ['example/vue/ts/**/*.vue'],
     languageOptions: {
       parserOptions: { parser: plugins['typescript-eslint'].parser }
