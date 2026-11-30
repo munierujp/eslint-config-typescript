@@ -139,6 +139,8 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 開発時は、nvmで`.nvmrc`のNode.jsを選択し、Corepackで`package.json`に固定したnpmを使用します。Node.jsの選択後にCorepackを準備してください。
 
 ```sh
+nvm install
+nvm use
 npm install --global corepack@0.36.0 --ignore-scripts
 corepack enable npm
 corepack install

@@ -139,6 +139,8 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 For development, use nvm with `.nvmrc` and Corepack with the npm version pinned in `package.json`. Set up Corepack after selecting Node.js:
 
 ```sh
+nvm install
+nvm use
 npm install --global corepack@0.36.0 --ignore-scripts
 corepack enable npm
 corepack install
