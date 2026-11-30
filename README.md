@@ -123,7 +123,9 @@ See the [JavaScript Vue example](example/vue/js/example.vue) and [TypeScript Vue
 | [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) | JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript. |
 | [eslint-plugin-tsdoc](https://github.com/microsoft/tsdoc/tree/main/eslint-plugin) | TSDoc syntax checks for TypeScript. |
 | [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) | Checks for potential bugs and code complexity. |
-| [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | Additional best-practice checks; uses v73. |
+| [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | Additional best-practice checks. |
+
+See [`package.json`](package.json) for the current dependency version ranges and [`package-lock.json`](package-lock.json) for the exact versions used in repository checks.
 
 neostandard also includes [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint), [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic), [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n), and [eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise).
 
@@ -132,7 +134,7 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 - Update Node.js to `^22.22.2 || >=24.15.0`.
 - Replace the default import with the named export: `import { munieru } from '@munierujp/eslint-config-typescript'`.
 - In CommonJS, use `const { munieru } = require('@munierujp/eslint-config-typescript')`.
-- Review lint results after updating: eslint-plugin-jsdoc v64 and eslint-plugin-unicorn v73 update the included recommended rules.
+- Review lint results after updating: upgrades to eslint-plugin-jsdoc and eslint-plugin-unicorn change the included recommended rules.
 
 ## 🚚 Migrating from v47
 

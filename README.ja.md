@@ -123,7 +123,9 @@ TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換え�
 | [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) | JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。 |
 | [eslint-plugin-tsdoc](https://github.com/microsoft/tsdoc/tree/main/eslint-plugin) | TypeScriptのTSDoc構文を検査。 |
 | [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) | バグの候補やコードの複雑さを検査。 |
-| [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | ベストプラクティスに関する追加の検査。v73を使用。 |
+| [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | ベストプラクティスに関する追加の検査。 |
+
+現在の依存バージョンの範囲は[`package.json`](package.json)、リポジトリの検証で使用する正確なバージョンは[`package-lock.json`](package-lock.json)を参照してください。
 
 neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)・[@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic)・[eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)・[eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise)も使用しています。
 
@@ -132,7 +134,7 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 - Node.jsを`^22.22.2 || >=24.15.0`へ更新してください。
 - デフォルトインポートをnamed exportへ変更してください: `import { munieru } from '@munierujp/eslint-config-typescript'`。
 - CommonJSでは`const { munieru } = require('@munierujp/eslint-config-typescript')`を使用してください。
-- eslint-plugin-jsdoc v64とeslint-plugin-unicorn v73により、同梱する推奨ルールが更新されるため、更新後のlint結果を確認してください。
+- eslint-plugin-jsdocとeslint-plugin-unicornの更新により、同梱する推奨ルールが変わるため、更新後のlint結果を確認してください。
 
 ## 🚚 v47からの移行
 
