@@ -38,9 +38,9 @@ npm run lint:secrets
 
 Secretlint 14 uses the built-in official recommended preset configured in `.secretlintrc.json`; no separate preset package is needed. Secretlint is a development dependency and is not part of the published ESLint configuration.
 
-The quoted `**/*` pattern includes hidden files and directories such as `.github`. `--no-gitignore` also scans Git-ignored files, including local `.env` files. `.secretlintignore` excludes dependency directories, Git internal data, build output, coverage, caches, package archives, and TypeScript build metadata. Secretlint also skips its own configuration and ignore files by design. This scans the current working tree, not Git history.
+The quoted `**/*` pattern includes hidden files and directories such as `.github`. `--no-gitignore` also scans Git-ignored files, including local `.env` files. Secretlint excludes `node_modules`, Git internal data, and its own configuration and ignore files by default. No additional exclusions are configured; generated files are also scanned when present. This scans the current working tree, not Git history.
 
-For false positives, first confirm that the value is a harmless dummy. Limit any suppression to the specific rule and line using Secretlint disable comments, and record the reason beside it. Add file exclusions to `.secretlintignore` only when necessary, with a comment explaining why; do not disable a rule globally. There are currently no false-positive exceptions. Never use real credentials for detection tests.
+For false positives, first confirm that the value is a harmless dummy. Limit any suppression to the specific rule and line using Secretlint disable comments, and record the reason beside it. Create `.secretlintignore` only when file exclusions become necessary, with a comment explaining why; do not disable a rule globally. There are currently no false-positive exceptions. Never use real credentials for detection tests.
 
 ## 🚀 Releasing
 
