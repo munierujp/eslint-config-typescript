@@ -3,7 +3,9 @@
   "version": "50.0.0",
   "description": "ESLint Shareable Config for TypeScript",
   "scripts": {
-    "lint": "eslint .",
+    "lint": "npm run lint:eslint && npm run lint:secrets",
+    "lint:eslint": "eslint .",
+    "lint:secrets": "secretlint --no-gitignore \"**/*\"",
     "test": "node --test",
     "typecheck": "tsc",
     "release": "npm run lint && npm test && npm run typecheck && npm publish --access public"
@@ -33,6 +35,7 @@
     "@types/node": "22.20.7",
     "eslint": "10.15.0",
     "eslint-plugin-vue": "10.13.0",
+    "secretlint": "14.1.0",
     "typescript": "6.0.3",
     "vue-eslint-parser": "10.4.2"
   },
