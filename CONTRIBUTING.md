@@ -68,9 +68,9 @@ To run the check manually, open the repository's **Actions** tab, select **actio
 
 Keep installation, configuration, and upgrade instructions available in English in the README or release notes.
 
-Issues can be filed in any language. When an issue identifies a workaround or other information users need, summarize it in the English README or release notes.
+Issues and pull requests can use any language for their titles and descriptions. Summarize any workarounds or other information users need in the English README or release notes.
 
-Write pull request titles, pull request descriptions, and commit messages in English.
+Write commit messages in English, including the final message when squash merging.
 
 ## 🚀 Releasing
 
