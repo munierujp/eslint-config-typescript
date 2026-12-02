@@ -5,7 +5,7 @@
 
 # @munierujp/eslint-config-typescript
 
-An ESLint flat config for TypeScript and JavaScript based on [neostandard](https://github.com/neostandard/neostandard).
+An ESLint flat config for TypeScript and JavaScript by Munieru, based on [neostandard](https://github.com/neostandard/neostandard).
 
 ## ✅ Requirements
 
