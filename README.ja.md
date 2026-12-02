@@ -1,7 +1,10 @@
 [English](README.md) | **日本語**
 
 [![npm version](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript.svg)](https://badge.fury.io/js/%40munierujp%2Feslint-config-typescript)
-[![lint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lint.yml)
+[![typecheck](https://github.com/munierujp/eslint-config-typescript/actions/workflows/typecheck.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/typecheck.yml)
+[![eslint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/eslint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/eslint.yml)
+[![secretlint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/secretlint.yml)
+[![lockfile-lint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/lockfile-lint.yml)
 [![actionlint](https://github.com/munierujp/eslint-config-typescript/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eslint-config-typescript/actions/workflows/actionlint.yml)
 
 # @munierujp/eslint-config-typescript

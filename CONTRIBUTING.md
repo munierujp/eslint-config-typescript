@@ -15,7 +15,7 @@ corepack install
 npm ci
 ```
 
-Corepack selects the npm version pinned in `packageManager`. The `devEngines` field rejects a different npm version. CI uses the same setup on Node.js 22, 24, and 26. These toolchain settings apply to development of this repository.
+Corepack selects the npm version pinned in `packageManager`. The `devEngines` field rejects a different npm version. The Node.js workflows in CI use the same npm setup. These toolchain settings apply to development of this repository.
 
 The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
 
@@ -27,7 +27,7 @@ npm test
 npm run typecheck
 ```
 
-`npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). CI runs the same checks on Node.js 22, 24, and 26, and `npm run release` runs them before publishing.
+`npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). The `eslint` workflow runs ESLint and tests on Node.js 22, 24, and 26. The `typecheck` workflow checks types on the same versions. The `secretlint` and `lockfile-lint` workflows each use the Node.js version in `.nvmrc`. The `npm run release` command runs lint, tests, and type checking before publishing.
 
 ### Secret scanning
 
