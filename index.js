@@ -46,6 +46,8 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
         'unicorn/name-replacements': 'off',
         // 短いブロックコメントやJSDocを1行で書くのは理にかなっているので無効化
         'unicorn/single-line-block-comment-style': 'off',
+        // JSDocとTSDocで一般的な行頭のアスタリスクを許可する
+        'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
         // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
         'unicorn/switch-case-braces': ['error', 'avoid'],
         // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
