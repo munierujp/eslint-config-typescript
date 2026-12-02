@@ -42,6 +42,17 @@ The quoted `**/*` pattern includes hidden files and directories such as `.github
 
 For false positives, first confirm that the value is a harmless dummy. Limit any suppression to the specific rule and line using Secretlint disable comments, and record the reason beside it. Create `.secretlintignore` only when file exclusions become necessary, with a comment explaining why; do not disable a rule globally. There are currently no false-positive exceptions. Never use real credentials for detection tests.
 
+### GitHub Actions workflow checks
+
+The actionlint workflow checks `.github/workflows/*.yml` for GitHub Actions syntax, expressions, and job and step configuration. General-purpose YAML linting is separate. CI runs actionlint once per pull request, push to `main`, or manual dispatch, independently of the Node.js matrix.
+
+To run the same pinned image locally, run this command from the repository root:
+
+```sh
+docker run --rm -v "${PWD}:/repo:ro" -w /repo \
+  rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+```
+
 ## 🚀 Releasing
 
 To publish an unpublished version, use the following command. It explicitly runs lint, tests, and type checking before publication, since `ignore-scripts=true` disables automatic lifecycle hooks:
