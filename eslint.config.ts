@@ -1,9 +1,9 @@
+import type { Linter } from 'eslint'
 import vue from 'eslint-plugin-vue'
 import { plugins } from 'neostandard'
 import { munieru } from './index.js'
 
-/** @type {import('eslint').Linter.Config[]} */
-const config = [
+const config: Linter.Config[] = [
   { ignores: ['coverage/**'] },
   ...munieru({
     filesJs: ['example/vue/js/**/*.vue'],
