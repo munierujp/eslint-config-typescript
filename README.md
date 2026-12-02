@@ -73,8 +73,8 @@ Run `npx eslint .`. Supports `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` by
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `filesJs` | `[]` | Additional files for JavaScript and JSDoc rules, e.g. `['**/*.vue']`. |
-| `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules, e.g. `['**/*.vue']`. |
+| `filesJs` | `[]` | Additional files for JavaScript and JSDoc rules. |
+| `filesTs` | `[]` | Additional files for TypeScript and TSDoc rules. |
 | `jsx` | `false` | Enable JSX rules and add `.jsx` / `.tsx` targets. |
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
@@ -90,41 +90,6 @@ const config = [
 
 export default config
 ```
-
-### Vue / Nuxt
-
-For component formats, place the framework parser config after this config. Use `filesJs` for JavaScript components or `filesTs` for TypeScript components; the framework provides parsing and template checks. See the [Vue parser setup](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser).
-
-For a JavaScript Vue project with `eslint-plugin-vue` installed:
-
-```javascript
-import { munieru } from '@munierujp/eslint-config-typescript'
-import vue from 'eslint-plugin-vue'
-
-const config = [
-  ...munieru({ filesJs: ['**/*.vue'] }),
-  ...vue.configs['flat/recommended']
-]
-
-export default config
-```
-
-For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config. Keep the default `eslint.config.standalone: true` in `nuxt.config.*`: it enables Nuxt’s basic JavaScript, TypeScript, and Vue setup, including the Vue parser required by this example.
-
-```javascript
-import { munieru } from '@munierujp/eslint-config-typescript'
-import withNuxt from './.nuxt/eslint.config.mjs'
-
-const config = withNuxt().prepend(
-  ...munieru({ filesJs: ['**/*.vue'] })
-)
-
-export default config
-```
-
-For TypeScript components, replace `filesJs` with `filesTs`: `munieru({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
-
-See the [JavaScript Vue example](example/vue/js/example.vue) and [TypeScript Vue example](example/vue/ts/example.vue). Run `npm run lint` in this repository to check both using [eslint.config.ts](eslint.config.ts).
 
 ## 🧩 Included configs and plugins
 

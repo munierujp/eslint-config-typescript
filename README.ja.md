@@ -73,8 +73,8 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 
 | オプション | デフォルト | 説明 |
 | --- | --- | --- |
-| `filesJs` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
-| `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。例: `['**/*.vue']`。 |
+| `filesJs` | `[]` | JavaScriptとJSDocのルールを適用する追加のファイル。 |
+| `filesTs` | `[]` | TypeScriptとTSDocのルールを適用する追加のファイル。 |
 | `jsx` | `false` | JSXのルールを有効にし、`.jsx`・`.tsx`を対象に追加します。 |
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
@@ -90,41 +90,6 @@ const config = [
 
 export default config
 ```
-
-### Vue / Nuxt
-
-コンポーネント形式のファイルを扱う場合は、この設定の後にフレームワークのパーサー設定を配置します。JavaScriptのコンポーネントには`filesJs`、TypeScriptのコンポーネントには`filesTs`を指定してください。構文解析やテンプレートの検査はフレームワーク側の設定が提供します。[Vueのパーサー設定](https://eslint.vuejs.org/user-guide/#how-to-use-a-custom-parser)も参照してください。
-
-JavaScriptのVueプロジェクトで、`eslint-plugin-vue`を導入済みの場合:
-
-```javascript
-import { munieru } from '@munierujp/eslint-config-typescript'
-import vue from 'eslint-plugin-vue'
-
-const config = [
-  ...munieru({ filesJs: ['**/*.vue'] }),
-  ...vue.configs['flat/recommended']
-]
-
-export default config
-```
-
-JavaScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、この設定を先頭に追加します。`nuxt.config.*`の`eslint.config.standalone`は標準の`true`を維持してください。Nuxt側のJavaScript・TypeScript・Vueの基本設定を有効にするオプションで、この例に必要なVue用パーサーも含まれています。
-
-```javascript
-import { munieru } from '@munierujp/eslint-config-typescript'
-import withNuxt from './.nuxt/eslint.config.mjs'
-
-const config = withNuxt().prepend(
-  ...munieru({ filesJs: ['**/*.vue'] })
-)
-
-export default config
-```
-
-TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換えて`munieru({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `filesJs: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
-
-[JavaScriptのVueサンプル](example/vue/js/example.vue)と[TypeScriptのVueサンプル](example/vue/ts/example.vue)も参照してください。このリポジトリで`npm run lint`を実行すると、[eslint.config.ts](eslint.config.ts)の設定で両方を検査できます。
 
 ## 🧩 使用している設定とプラグイン
 
