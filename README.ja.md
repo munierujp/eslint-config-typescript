@@ -129,28 +129,6 @@ TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換え�
 
 neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)・[@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic)・[eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)・[eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise)も使用しています。
 
-## 🚚 v50からの移行
-
-- eslint-plugin-unicornをv74からv75へ更新しました。推奨ルールの更新により既存コードで新しい指摘が出る場合があるため、更新後にlintを実行してください。
-
-## 🚚 v49からの移行
-
-- eslint-plugin-jsdocをv65、eslint-plugin-unicornをv74へ更新しました。同梱する推奨ルールにより既存コードで新しい指摘が出る場合があるため、更新後のlint結果を確認してください。
-
-## 🚚 v48からの移行
-
-- Node.jsを`^22.22.2 || >=24.15.0`へ更新してください。
-- デフォルトインポートをnamed exportへ変更してください: `import { munieru } from '@munierujp/eslint-config-typescript'`。
-- CommonJSでは`const { munieru } = require('@munierujp/eslint-config-typescript')`を使用してください。
-- eslint-plugin-jsdocとeslint-plugin-unicornの更新により、同梱する推奨ルールが変わるため、更新後のlint結果を確認してください。
-
-## 🚚 v47からの移行
-
-- `.eslintrc.*`を`eslint.config.*`に置き換え、上記の例のように`munieru()`を呼び出してください。
-- `@eslint-recommended/eslint-config-typescript`と、旧設定のためだけに導入していたプラグインを削除してください。
-- 型情報を使う検査と、独自のimport整列・改行ルールは含まれなくなりました。不要になった上書き設定を削除してください。
-- `.eslintignore`のパターンを、単独の`{ ignores: [...] }`設定オブジェクトに移してください。
-
 ## 🧑‍💻 開発
 
 開発環境の準備・検証・リリース手順は[CONTRIBUTING.ja.md](CONTRIBUTING.ja.md)を参照してください。

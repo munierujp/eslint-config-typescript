@@ -129,28 +129,6 @@ See [`package.json`](package.json) for the current dependency version ranges and
 
 neostandard also includes [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint), [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic), [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n), and [eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise).
 
-## 🚚 Migrating from v50
-
-- eslint-plugin-unicorn has been upgraded from v74 to v75. Run lint after updating, as the updated recommended rules may report new issues in existing code.
-
-## 🚚 Migrating from v49
-
-- eslint-plugin-jsdoc has been upgraded to v65 and eslint-plugin-unicorn to v74. Review lint results after updating, as the included recommended rules may report new issues in existing code.
-
-## 🚚 Migrating from v48
-
-- Update Node.js to `^22.22.2 || >=24.15.0`.
-- Replace the default import with the named export: `import { munieru } from '@munierujp/eslint-config-typescript'`.
-- In CommonJS, use `const { munieru } = require('@munierujp/eslint-config-typescript')`.
-- Review lint results after updating: upgrades to eslint-plugin-jsdoc and eslint-plugin-unicorn change the included recommended rules.
-
-## 🚚 Migrating from v47
-
-- Replace `.eslintrc.*` with `eslint.config.*` and call `munieru()` as shown above.
-- Remove `@eslint-recommended/eslint-config-typescript` and plugins installed solely for the old config.
-- Type-aware linting and custom import ordering / multiline import rules are no longer included. Remove their overrides if no longer needed.
-- Move `.eslintignore` patterns to a standalone `{ ignores: [...] }` config object.
-
 ## 🧑‍💻 Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, checks, and release steps.
