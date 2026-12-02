@@ -66,7 +66,7 @@ To run the check manually, open the repository's **Actions** tab, select **actio
 
 ## Pull requests and commits
 
-Write pull request titles and commit messages in English.
+Write pull request titles, pull request descriptions, and commit messages in English.
 
 ## 🚀 Releasing
 
