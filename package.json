@@ -1,6 +1,6 @@
 {
   "name": "@munierujp/eslint-config-typescript",
-  "version": "53.0.0",
+  "version": "54.0.0",
   "description": "ESLint flat config for TypeScript and JavaScript by Munieru",
   "author": "Munieru",
   "scripts": {
