@@ -6,8 +6,6 @@ import yml from 'eslint-plugin-yml'
 import { plugins } from 'neostandard'
 import { munieru } from './index.js'
 
-const jsoncConfigFiles = ['tsconfig.json', '.github/renovate.json']
-
 export default defineConfig([
   { ignores: ['coverage/**'] },
   {
@@ -28,11 +26,11 @@ export default defineConfig([
   },
   {
     files: ['**/*.json'],
-    ignores: ['**/package-lock.json', ...jsoncConfigFiles],
+    ignores: ['**/package-lock.json', 'tsconfig.json', '.github/renovate.json'],
     extends: [jsonc.configs['recommended-with-json']]
   },
   {
-    files: ['**/*.jsonc', ...jsoncConfigFiles],
+    files: ['**/*.jsonc', 'tsconfig.json', '.github/renovate.json'],
     extends: [jsonc.configs['recommended-with-jsonc']]
   },
   {
