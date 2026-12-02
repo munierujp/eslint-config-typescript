@@ -44,7 +44,9 @@ pnpm add -D @munierujp/eslint-config-typescript
 ```javascript
 import { munieru } from '@munierujp/eslint-config-typescript'
 
-export default munieru()
+const config = munieru()
+
+export default config
 ```
 
 ### CommonJS
@@ -76,11 +78,13 @@ ESLintで追加の準備を行った場合のTypeScript形式など、その他�
 ```javascript
 import { munieru } from '@munierujp/eslint-config-typescript'
 
-export default [
+const config = [
   { ignores: ['dist/**'] },
   ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
+
+export default config
 ```
 
 ### Vue / Nuxt
@@ -93,10 +97,12 @@ JavaScriptのVueプロジェクトで、`eslint-plugin-vue`を導入済みの場
 import { munieru } from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
-export default [
+const config = [
   ...munieru({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
+
+export default config
 ```
 
 JavaScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/eslint)で検査する場合は、この設定を先頭に追加します。`nuxt.config.*`の`eslint.config.standalone`は標準の`true`を維持してください。Nuxt側のJavaScript・TypeScript・Vueの基本設定を有効にするオプションで、この例に必要なVue用パーサーも含まれています。
@@ -105,14 +111,16 @@ JavaScriptのコンポーネントを[@nuxt/eslint](https://nuxt.com/modules/esl
 import { munieru } from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
-export default withNuxt().prepend(
+const config = withNuxt().prepend(
   ...munieru({ filesJs: ['**/*.vue'] })
 )
+
+export default config
 ```
 
 TypeScriptのコンポーネントには、`filesJs`を`filesTs`に置き換えて`munieru({ filesTs: ['**/*.vue'] })`を指定してください。混在するプロジェクトでは、それぞれに異なるパターンを指定します（例: `filesJs: ['components/js/**/*.vue']`と`filesTs: ['components/ts/**/*.vue']`）。パターンはファイルを選択するもので、`<script lang>`属性を判別するものではありません。
 
-[JavaScriptのVueサンプル](example/vue/js/example.vue)と[TypeScriptのVueサンプル](example/vue/ts/example.vue)も参照してください。このリポジトリで`npm run lint`を実行すると、[eslint.config.js](eslint.config.js)の設定で両方を検査できます。
+[JavaScriptのVueサンプル](example/vue/js/example.vue)と[TypeScriptのVueサンプル](example/vue/ts/example.vue)も参照してください。このリポジトリで`npm run lint`を実行すると、[eslint.config.ts](eslint.config.ts)の設定で両方を検査できます。
 
 ## 🧩 使用している設定とプラグイン
 
