@@ -128,6 +128,17 @@ test('allows imports without enforcing ordering or multiline formatting', async 
   assert.deepEqual(result.messages, [])
 })
 
+test('allows exporting a config factory result in ESLint config files', async () => {
+  const linter = createLinter()
+  const source = "import { munieru } from '@munierujp/eslint-config-typescript'\nexport default munieru()\n"
+  for (const extension of ['js', 'mjs', 'ts', 'mts']) {
+    const result = await lint(linter, source, `eslint.config.${extension}`)
+    assert.deepEqual(result.messages, [])
+  }
+  const result = await lint(linter, source, 'sample.js')
+  assert.ok(ruleIds(result).includes('unicorn/no-top-level-side-effects'))
+})
+
 test('accepts CommonJS exports and requires', async () => {
   for (const extension of ['cjs', 'cts']) {
     const linter = createLinter()

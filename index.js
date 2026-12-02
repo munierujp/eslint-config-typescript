@@ -46,6 +46,8 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
         'unicorn/name-replacements': 'off',
         // 短いブロックコメントやJSDocを1行で書くのは理にかなっているので無効化
         'unicorn/single-line-block-comment-style': 'off',
+        // JSDocとTSDocで一般的な行頭のアスタリスクを許可する
+        'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
         // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
         'unicorn/switch-case-braces': ['error', 'avoid'],
         // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
@@ -63,6 +65,12 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
       extends: [jsdoc.configs['flat/recommended-tsdoc']],
       plugins: { tsdoc },
       rules: { 'tsdoc/syntax': 'warn' }
+    },
+    {
+      name: '@munierujp/typescript/eslint-config',
+      files: ['**/eslint.config.{js,mjs,ts,mts}'],
+      // 設定ファクトリーの戻り値をそのままエクスポートできるようにする
+      rules: { 'unicorn/no-top-level-side-effects': 'off' }
     },
     {
       name: '@munierujp/typescript/commonjs',
