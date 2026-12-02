@@ -15,7 +15,7 @@ corepack install
 npm ci
 ```
 
-Corepackが`packageManager`に指定したnpm 11.17.0を選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIもNode.js 22・24・26で同じ準備を行います。このツールの指定はこのリポジトリの開発用で、パッケージをインストールする利用先には適用されません。
+Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIもNode.js 22・24・26で同じ準備を行います。このツールの指定はこのリポジトリの開発用です。
 
 このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
 
@@ -27,9 +27,9 @@ npm test
 npm run typecheck
 ```
 
-### 秘密情報の検査
+`npm run lint`はESLint、Secretlint、lockfile-lintを実行します。CIもNode.js 22・24・26で同じ検証を行い、`npm run release`も公開前に実行します。
 
-`npm run lint`はESLintと`npm run lint:secrets`を実行します。CIもNode.js 22・24・26で同じ検証を行い、`npm run release`も公開前に実行します。
+### 秘密情報の検査
 
 ```sh
 npm run lint:eslint
@@ -41,6 +41,14 @@ Secretlint 14に組み込まれた公式推奨プリセットを`.secretlintrc.j
 引用符で囲んだ`**/*`は、`.github`などの隠しファイル・ディレクトリも対象にします。`--no-gitignore`により、ローカルの`.env`などGitで無視するファイルも検査します。`node_modules`・Git内部データ・Secretlint自体の設定・除外ファイルは標準で除外されます。追加の除外設定はなく、生成物が存在する場合も検査します。検査対象は現在の作業ツリーで、Git履歴は含みません。
 
 誤検知の場合は、まず無害なダミー値であることを確認します。Secretlintの無効化コメントで対象ルールと行を限定し、理由を併記してください。ファイル単位の除外が必要になった場合のみ、`.secretlintignore`を作成して理由のコメントとともに追加し、ルール全体の無効化は避けます。現在、誤検知による例外はありません。検出テストに実在の認証情報を使わないでください。
+
+### ロックファイルの検査
+
+```sh
+npm run lint:lockfile
+```
+
+lockfile-lintは、`package-lock.json`に記録された依存の取得元URLがHTTPSでnpm公式レジストリ（`registry.npmjs.org`）を指すことを確認します。ホスト名が空のURLを拒否し、レジストリのURLとパッケージ名が一致するかを検査します。厳密な整合性検査では、レジストリから取得する依存にBase64でエンコードした完全なSHA-512ダイジェストが必要です。`npm ci`はダウンロードしたパッケージの内容を記録済みのダイジェストと照合します。
 
 ### GitHub Actionsワークフローの検査
 
