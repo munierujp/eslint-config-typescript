@@ -2,14 +2,15 @@
   "name": "@munierujp/eslint-config-typescript",
   "version": "53.0.0",
   "description": "ESLint flat config for TypeScript and JavaScript by Munieru",
+  "author": "Munieru",
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:secrets && npm run lint:lockfile",
     "lint:eslint": "eslint .",
     "lint:lockfile": "lockfile-lint",
     "lint:secrets": "secretlint --no-gitignore \"**/*\"",
+    "release": "npm run lint && npm test && npm run typecheck && npm publish --access public",
     "test": "node --test",
-    "typecheck": "tsc",
-    "release": "npm run lint && npm test && npm run typecheck && npm publish --access public"
+    "typecheck": "tsc"
   },
   "files": [
     "index.js",
@@ -35,6 +36,7 @@
     "@tsconfig/node22": "22.0.7",
     "@types/node": "22.20.7",
     "eslint": "10.15.0",
+    "eslint-plugin-package-json": "1.14.0",
     "eslint-plugin-vue": "10.13.0",
     "jiti": "2.7.0",
     "lockfile-lint": "5.1.0",
@@ -59,6 +61,7 @@
     "typescript"
   ],
   "type": "module",
+  "sideEffects": true,
   "exports": {
     ".": {
       "types": "./index.d.ts",

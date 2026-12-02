@@ -29,6 +29,10 @@ npm run typecheck
 
 `npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). The `eslint` workflow runs ESLint and tests on Node.js 22, 24, and 26. The `typecheck` workflow checks types on the same versions. The `secretlint` and `lockfile-lint` workflows each use the Node.js version in `.nvmrc`. The `npm run release` command runs lint, tests, and type checking before publishing.
 
+### Package manifest checks
+
+`npm run lint:eslint` runs the [eslint-plugin-package-json recommended rules](https://eslint-plugin-package-json.dev/getting-started/#recommended-config) on the root `package.json`. The rules check required metadata, dependency declarations, and ordering within collections such as `scripts`.
+
 ### Secret scanning
 
 ```sh

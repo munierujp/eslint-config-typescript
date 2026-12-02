@@ -29,6 +29,10 @@ npm run typecheck
 
 `npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIでは、`eslint`ワークフローがNode.js 22・24・26でESLintとテストを実行し、`typecheck`ワークフローが同じバージョンで型を検査します。`secretlint`と`lockfile-lint`は、それぞれ`.nvmrc`に指定されたNode.jsで実行します。`npm run release`は公開前にlint・テスト・型チェックを実行します。
 
+### パッケージのメタデータ検査
+
+`npm run lint:eslint`は、ルートの`package.json`に[eslint-plugin-package-jsonの推奨ルール](https://eslint-plugin-package-json.dev/getting-started/#recommended-config)を適用します。必須のメタデータや依存関係の宣言、`scripts`などの項目内の並び順を検査します。
+
 ### 秘密情報の検査
 
 ```sh
