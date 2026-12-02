@@ -106,6 +106,10 @@ See [`package.json`](package.json) for the current dependency version ranges and
 
 neostandard also includes [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint), [@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic), [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n), and [eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise).
 
+## 🚚 Upgrading
+
+For breaking changes and upgrade instructions, see the [GitHub release notes](https://github.com/munierujp/eslint-config-typescript/releases).
+
 ## 🧑‍💻 Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, checks, and release steps.

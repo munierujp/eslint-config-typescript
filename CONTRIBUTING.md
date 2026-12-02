@@ -64,13 +64,17 @@ The [actionlint](https://github.com/rhysd/actionlint) workflow checks `.github/w
 
 To run the check manually, open the repository's **Actions** tab, select **actionlint**, and choose **Run workflow**.
 
-## Pull requests and commits
+## Documentation and contributions
+
+Keep installation, configuration, and upgrade instructions available in English in the README or release notes.
+
+Issues can be filed in any language. When an issue identifies a workaround or other information users need, summarize it in the English README or release notes.
 
 Write pull request titles, pull request descriptions, and commit messages in English.
 
 ## 🚀 Releasing
 
-Use the version tag (for example, `v55.0.0`) as the GitHub release title and write the release notes in English. If you start from automatically generated notes, rewrite Japanese pull request titles as English summaries and keep the pull request links.
+Use the version tag (for example, `v55.0.0`) as the GitHub release title and write the release notes in English. If you start from automatically generated notes, rewrite any non-English pull request titles as English summaries and keep the pull request links.
 
 To publish an unpublished version, use the following command. It explicitly runs lint, tests, and type checking before publication, since `ignore-scripts=true` disables automatic lifecycle hooks:
 
