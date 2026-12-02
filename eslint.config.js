@@ -2,7 +2,7 @@ import vue from 'eslint-plugin-vue'
 import { plugins } from 'neostandard'
 import { munieru } from './index.js'
 
-export default [
+const config = [
   { ignores: ['coverage/**'] },
   ...munieru({
     filesJs: ['example/vue/js/**/*.vue'],
@@ -16,3 +16,5 @@ export default [
     }
   }
 ]
+
+export default config

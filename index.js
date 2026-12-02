@@ -67,12 +67,6 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
       rules: { 'tsdoc/syntax': 'warn' }
     },
     {
-      name: '@munierujp/typescript/eslint-config',
-      files: ['**/eslint.config.{js,mjs,ts,mts}'],
-      // 設定ファクトリーの戻り値をそのままエクスポートできるようにする
-      rules: { 'unicorn/no-top-level-side-effects': 'off' }
-    },
-    {
       name: '@munierujp/typescript/commonjs',
       files: ['**/*.{cjs,cts}'],
       // neostandardのmodule指定を上書きし、CommonJSとして解析する

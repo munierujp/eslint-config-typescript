@@ -44,7 +44,9 @@ In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
 ```javascript
 import { munieru } from '@munierujp/eslint-config-typescript'
 
-export default munieru()
+const config = munieru()
+
+export default config
 ```
 
 ### CommonJS
@@ -76,11 +78,13 @@ Append your own flat configs after `...munieru()` to override rules or add ignor
 ```javascript
 import { munieru } from '@munierujp/eslint-config-typescript'
 
-export default [
+const config = [
   { ignores: ['dist/**'] },
   ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
+
+export default config
 ```
 
 ### Vue / Nuxt
@@ -93,10 +97,12 @@ For a JavaScript Vue project with `eslint-plugin-vue` installed:
 import { munieru } from '@munierujp/eslint-config-typescript'
 import vue from 'eslint-plugin-vue'
 
-export default [
+const config = [
   ...munieru({ filesJs: ['**/*.vue'] }),
   ...vue.configs['flat/recommended']
 ]
+
+export default config
 ```
 
 For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), prepend this config. Keep the default `eslint.config.standalone: true` in `nuxt.config.*`: it enables Nuxt’s basic JavaScript, TypeScript, and Vue setup, including the Vue parser required by this example.
@@ -105,9 +111,11 @@ For JavaScript components with [@nuxt/eslint](https://nuxt.com/modules/eslint), 
 import { munieru } from '@munierujp/eslint-config-typescript'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
-export default withNuxt().prepend(
+const config = withNuxt().prepend(
   ...munieru({ filesJs: ['**/*.vue'] })
 )
+
+export default config
 ```
 
 For TypeScript components, replace `filesJs` with `filesTs`: `munieru({ filesTs: ['**/*.vue'] })`. For mixed projects, use separate patterns for each option (e.g. `filesJs: ['components/js/**/*.vue']` and `filesTs: ['components/ts/**/*.vue']`); patterns select files, not the `<script lang>` attribute.
