@@ -15,7 +15,7 @@ corepack install
 npm ci
 ```
 
-Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIもNode.js 22・24・26で同じ準備を行います。このツールの指定はこのリポジトリの開発用です。
+Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIでNode.jsを使うワークフローも同じ方法でnpmを準備します。このツールの指定はこのリポジトリの開発用です。
 
 このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
 
@@ -27,7 +27,7 @@ npm test
 npm run typecheck
 ```
 
-`npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIもNode.js 22・24・26で同じ検証を行い、`npm run release`も公開前に実行します。
+`npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIでは、`eslint`ワークフローがNode.js 22・24・26でESLintとテストを実行し、`typecheck`ワークフローが同じバージョンで型を検査します。`secretlint`と`lockfile-lint`は、それぞれ`.nvmrc`に指定されたNode.jsで実行します。`npm run release`は公開前にlint・テスト・型チェックを実行します。
 
 ### 秘密情報の検査
 
