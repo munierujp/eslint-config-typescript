@@ -4,7 +4,7 @@
 
 ## 🧑‍💻 開発環境
 
-開発時は、nvmで`.nvmrc`のNode.jsを選択し、Corepackで`package.json`に固定したnpmを使用します。Node.jsの選択後にCorepackを準備してください。
+開発時は、[nvm](https://github.com/nvm-sh/nvm)で`.nvmrc`の[Node.js](https://nodejs.org/ja)を選択し、[Corepack](https://github.com/nodejs/corepack)で`package.json`に固定した[npm](https://docs.npmjs.com/)を使用します。Node.jsの選択後にCorepackを準備してください。
 
 ```sh
 nvm install
@@ -27,7 +27,7 @@ npm test
 npm run typecheck
 ```
 
-`npm run lint`はESLint、Secretlint、lockfile-lintを実行します。CIもNode.js 22・24・26で同じ検証を行い、`npm run release`も公開前に実行します。
+`npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIもNode.js 22・24・26で同じ検証を行い、`npm run release`も公開前に実行します。
 
 ### 秘密情報の検査
 
@@ -38,7 +38,7 @@ npm run lint:secrets
 
 Secretlint 14に組み込まれた公式推奨プリセットを`.secretlintrc.json`で指定します。プリセットの別途インストールは不要です。Secretlintは開発依存であり、公開するESLint設定には含まれません。
 
-引用符で囲んだ`**/*`は、`.github`などの隠しファイル・ディレクトリも対象にします。`--no-gitignore`により、ローカルの`.env`などGitで無視するファイルも検査します。`node_modules`・Git内部データ・Secretlint自体の設定・除外ファイルは標準で除外されます。追加の除外設定はなく、生成物が存在する場合も検査します。検査対象は現在の作業ツリーで、Git履歴は含みません。
+引用符で囲んだ`**/*`は、`.github`などの隠しファイル・ディレクトリも対象にします。`--no-gitignore`により、ローカルの`.env`など[Git](https://git-scm.com/)で無視するファイルも検査します。`node_modules`・Git内部データ・Secretlint自体の設定・除外ファイルは標準で除外されます。追加の除外設定はなく、生成物が存在する場合も検査します。検査対象は現在の作業ツリーで、Git履歴は含みません。
 
 誤検知の場合は、まず無害なダミー値であることを確認します。Secretlintの無効化コメントで対象ルールと行を限定し、理由を併記してください。ファイル単位の除外が必要になった場合のみ、`.secretlintignore`を作成して理由のコメントとともに追加し、ルール全体の無効化は避けます。現在、誤検知による例外はありません。検出テストに実在の認証情報を使わないでください。
 
@@ -52,7 +52,7 @@ lockfile-lintは、`package-lock.json`に記録された依存の取得元URLが
 
 ### GitHub Actionsワークフローの検査
 
-actionlintは `.github/workflows/*.yml` を対象に、GitHub Actions固有の構文、式、ジョブ・ステップの設定を検査します。汎用YAMLのlintとは別の検査です。CIではPR、`main` へのpush、手動実行を契機に、Node.jsのマトリクスとは独立して1回実行します。
+[actionlint](https://github.com/rhysd/actionlint)は `.github/workflows/*.yml` を対象に、[GitHub Actions](https://docs.github.com/ja/actions)固有の構文、式、ジョブ・ステップの設定を検査します。汎用YAMLのlintとは別の検査です。CIではPR、`main` へのpush、手動実行を契機に、Node.jsのマトリクスとは独立して1回実行します。
 
 手動で検査するには、リポジトリの **Actions** タブで **actionlint** を選び、**Run workflow** を実行します。
 

@@ -4,7 +4,7 @@
 
 ## 🧑‍💻 Development environment
 
-For development, use nvm with `.nvmrc` and Corepack with the npm version pinned in `package.json`. Set up Corepack after selecting Node.js:
+For development, use [nvm](https://github.com/nvm-sh/nvm) with `.nvmrc` and [Corepack](https://github.com/nodejs/corepack) with the [npm](https://docs.npmjs.com/) version pinned in `package.json`. Set up Corepack after selecting [Node.js](https://nodejs.org/en):
 
 ```sh
 nvm install
@@ -27,7 +27,7 @@ npm test
 npm run typecheck
 ```
 
-`npm run lint` runs ESLint, Secretlint, and lockfile-lint. CI runs the same checks on Node.js 22, 24, and 26, and `npm run release` runs them before publishing.
+`npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). CI runs the same checks on Node.js 22, 24, and 26, and `npm run release` runs them before publishing.
 
 ### Secret scanning
 
@@ -38,7 +38,7 @@ npm run lint:secrets
 
 Secretlint 14 uses the built-in official recommended preset configured in `.secretlintrc.json`; no separate preset package is needed. Secretlint is a development dependency and is not part of the published ESLint configuration.
 
-The quoted `**/*` pattern includes hidden files and directories such as `.github`. `--no-gitignore` also scans Git-ignored files, including local `.env` files. Secretlint excludes `node_modules`, Git internal data, and its own configuration and ignore files by default. No additional exclusions are configured; generated files are also scanned when present. This scans the current working tree, not Git history.
+The quoted `**/*` pattern includes hidden files and directories such as `.github`. `--no-gitignore` also scans [Git](https://git-scm.com/)-ignored files, including local `.env` files. Secretlint excludes `node_modules`, Git internal data, and its own configuration and ignore files by default. No additional exclusions are configured; generated files are also scanned when present. This scans the current working tree, not Git history.
 
 For false positives, first confirm that the value is a harmless dummy. Limit any suppression to the specific rule and line using Secretlint disable comments, and record the reason beside it. Create `.secretlintignore` only when file exclusions become necessary, with a comment explaining why; do not disable a rule globally. There are currently no false-positive exceptions. Never use real credentials for detection tests.
 
@@ -52,7 +52,7 @@ lockfile-lint checks that resolved dependency URLs in `package-lock.json` use HT
 
 ### GitHub Actions workflow checks
 
-The actionlint workflow checks `.github/workflows/*.yml` for GitHub Actions syntax, expressions, and job and step configuration. General-purpose YAML linting is separate. CI runs actionlint once per pull request, push to `main`, or manual dispatch, independently of the Node.js matrix.
+The [actionlint](https://github.com/rhysd/actionlint) workflow checks `.github/workflows/*.yml` for [GitHub Actions](https://docs.github.com/en/actions) syntax, expressions, and job and step configuration. General-purpose YAML linting is separate. CI runs actionlint once per pull request, push to `main`, or manual dispatch, independently of the Node.js matrix.
 
 To run the check manually, open the repository's **Actions** tab, select **actionlint**, and choose **Run workflow**.
 
