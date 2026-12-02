@@ -30,7 +30,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: ${{ matrix.node-version }}
-          # Corepackの準備前に同梱npmでdevEnginesの要件違反になるのを防ぐ。
+          # Prevent the bundled npm from failing the devEngines check before Corepack is ready.
           package-manager-cache: false
       - name: Set up pinned npm
         run: |
