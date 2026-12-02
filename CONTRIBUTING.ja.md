@@ -46,12 +46,7 @@ Secretlint 14に組み込まれた公式推奨プリセットを`.secretlintrc.j
 
 actionlintは `.github/workflows/*.yml` を対象に、GitHub Actions固有の構文、式、ジョブ・ステップの設定を検査します。汎用YAMLのlintとは別の検査です。CIではPR、`main` へのpush、手動実行を契機に、Node.jsのマトリクスとは独立して1回実行します。
 
-ローカルでCIと同じ固定イメージを使うには、リポジトリのルートで次のコマンドを実行します。
-
-```sh
-docker run --rm -v "${PWD}:/repo:ro" -w /repo \
-  rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-```
+手動で検査するには、リポジトリの **Actions** タブで **actionlint** を選び、**Run workflow** を実行します。
 
 ## 🚀 リリース
 
