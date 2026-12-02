@@ -43,8 +43,7 @@
     "jiti": "2.7.0",
     "lockfile-lint": "5.1.0",
     "secretlint": "14.1.0",
-    "typescript": "6.0.3",
-    "vue-eslint-parser": "10.4.2"
+    "typescript": "6.0.3"
   },
   "repository": {
     "type": "git",
