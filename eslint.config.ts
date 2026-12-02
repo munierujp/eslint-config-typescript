@@ -1,28 +1,14 @@
 import { defineConfig } from 'eslint/config'
 import jsonc from 'eslint-plugin-jsonc'
 import packageJson from 'eslint-plugin-package-json'
-import vue from 'eslint-plugin-vue'
 import yml from 'eslint-plugin-yml'
-import { plugins } from 'neostandard'
 import { munieru } from './index.js'
 
 export default defineConfig([
   { ignores: ['coverage/**'] },
   {
-    files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
-    extends: [
-      ...munieru({
-        filesJs: ['example/vue/js/**/*.vue'],
-        filesTs: ['example/vue/ts/**/*.vue']
-      }),
-      ...vue.configs['flat/recommended']
-    ]
-  },
-  {
-    files: ['example/vue/ts/**/*.vue'],
-    languageOptions: {
-      parserOptions: { parser: plugins['typescript-eslint'].parser }
-    }
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    extends: munieru()
   },
   {
     files: ['**/*.json'],
