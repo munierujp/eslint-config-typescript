@@ -29,9 +29,13 @@ npm run typecheck
 
 `npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIでは、`eslint`ワークフローがNode.js 22・24・26でESLintとテストを実行し、`typecheck`ワークフローが同じバージョンで型を検査します。`secretlint`と`lockfile-lint`は、それぞれ`.nvmrc`に指定されたNode.jsで実行します。`npm run release`は公開前にlint・テスト・型チェックを実行します。
 
-### パッケージのメタデータ検査
+### 設定ファイルの検査
 
-`npm run lint:eslint`は、ルートの`package.json`に[eslint-plugin-package-jsonの推奨ルール](https://eslint-plugin-package-json.dev/getting-started/#recommended-config)を適用します。必須のメタデータや依存関係の宣言、`scripts`などの項目内の並び順を検査します。
+`npm run lint:eslint`は、JSONとJSONCに[eslint-plugin-jsoncの推奨ルール](https://ota-meshi.github.io/eslint-plugin-jsonc/user-guide/)を適用します。`*.jsonc`、`tsconfig.json`、`.github/renovate.json`ではコメントを許可します。`package.json`を含むその他の`*.json`には厳密なJSON構文を適用します。自動生成される`package-lock.json`はlockfile-lintで検査します。
+
+ルートの`package.json`には[eslint-plugin-package-jsonの推奨ルール](https://eslint-plugin-package-json.dev/getting-started/#recommended-config)も適用し、必須のメタデータ、依存関係の宣言、`scripts`などの項目内の並び順を検査します。
+
+`*.yml`と`*.yaml`には[eslint-plugin-ymlの推奨ルール](https://ota-meshi.github.io/eslint-plugin-yml/user-guide/)を適用します。`.github/workflows/`などの隠しディレクトリ内のファイルも対象です。GitHub Actions固有の構文はactionlintワークフローで検査します。
 
 ### 秘密情報の検査
 

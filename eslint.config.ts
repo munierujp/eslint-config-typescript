@@ -1,16 +1,23 @@
-import type { Linter } from 'eslint'
+import { defineConfig } from 'eslint/config'
+import jsonc from 'eslint-plugin-jsonc'
 import packageJson from 'eslint-plugin-package-json'
 import vue from 'eslint-plugin-vue'
+import yml from 'eslint-plugin-yml'
 import { plugins } from 'neostandard'
 import { munieru } from './index.js'
 
-const config: Linter.Config[] = [
+export default defineConfig([
   { ignores: ['coverage/**'] },
-  ...munieru({
-    filesJs: ['example/vue/js/**/*.vue'],
-    filesTs: ['example/vue/ts/**/*.vue']
-  }),
-  ...vue.configs['flat/recommended'],
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
+    extends: [
+      ...munieru({
+        filesJs: ['example/vue/js/**/*.vue'],
+        filesTs: ['example/vue/ts/**/*.vue']
+      }),
+      ...vue.configs['flat/recommended']
+    ]
+  },
   {
     files: ['example/vue/ts/**/*.vue'],
     languageOptions: {
@@ -18,9 +25,20 @@ const config: Linter.Config[] = [
     }
   },
   {
+    files: ['**/*.json'],
+    ignores: ['**/package-lock.json', 'tsconfig.json', '.github/renovate.json'],
+    extends: [jsonc.configs['recommended-with-json']]
+  },
+  {
+    files: ['**/*.jsonc', 'tsconfig.json', '.github/renovate.json'],
+    extends: [jsonc.configs['recommended-with-jsonc']]
+  },
+  {
     ...packageJson.configs.recommended,
     files: ['package.json']
+  },
+  {
+    files: ['**/*.{yml,yaml}'],
+    extends: [yml.configs.recommended]
   }
-]
-
-export default config
+])
