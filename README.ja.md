@@ -5,7 +5,7 @@
 
 # @munierujp/eslint-config-typescript
 
-ムニエルによるTypeScriptとJavaScript向けのESLint Flat Configです。[neostandard](https://github.com/neostandard/neostandard)をベースにしています。
+ムニエルによるTypeScriptとJavaScript向けのESLint Flat Configです。
 
 ## ✅ 動作要件
 
