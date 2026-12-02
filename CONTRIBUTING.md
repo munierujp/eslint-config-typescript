@@ -29,9 +29,13 @@ npm run typecheck
 
 `npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). The `eslint` workflow runs ESLint and tests on Node.js 22, 24, and 26. The `typecheck` workflow checks types on the same versions. The `secretlint` and `lockfile-lint` workflows each use the Node.js version in `.nvmrc`. The `npm run release` command runs lint, tests, and type checking before publishing.
 
-### Package manifest checks
+### Configuration file checks
 
-`npm run lint:eslint` runs the [eslint-plugin-package-json recommended rules](https://eslint-plugin-package-json.dev/getting-started/#recommended-config) on the root `package.json`. The rules check required metadata, dependency declarations, and ordering within collections such as `scripts`.
+`npm run lint:eslint` uses the [eslint-plugin-jsonc recommended rules](https://ota-meshi.github.io/eslint-plugin-jsonc/user-guide/) for JSON and JSONC. Comments are allowed in `*.jsonc`, `tsconfig.json`, and `.github/renovate.json`. Other `*.json` files, including `package.json`, must use strict JSON. The generated `package-lock.json` is checked by lockfile-lint.
+
+The root `package.json` also uses the [eslint-plugin-package-json recommended rules](https://eslint-plugin-package-json.dev/getting-started/#recommended-config) for required metadata, dependency declarations, and ordering within collections such as `scripts`.
+
+The [eslint-plugin-yml recommended rules](https://ota-meshi.github.io/eslint-plugin-yml/user-guide/) check `*.yml` and `*.yaml`, including files in hidden directories such as `.github/workflows/`. The actionlint workflow checks GitHub Actions-specific syntax.
 
 ### Secret scanning
 
