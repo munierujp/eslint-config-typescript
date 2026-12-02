@@ -1,6 +1,6 @@
 {
   "name": "@munierujp/eslint-config-typescript",
-  "version": "52.0.0",
+  "version": "53.0.0",
   "description": "ESLint flat config for TypeScript and JavaScript by Munieru",
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:secrets && npm run lint:lockfile",
