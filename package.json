@@ -61,7 +61,7 @@
     "typescript"
   ],
   "type": "module",
-  "sideEffects": true,
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./index.d.ts",
