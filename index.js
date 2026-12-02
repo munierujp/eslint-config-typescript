@@ -29,7 +29,7 @@ export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
       // neostandardのES2022指定を上書きし、ESLintが対応する最新構文を利用可能にする
       languageOptions: { ecmaVersion: 'latest' },
       rules: {
-        // Unicornの無効化・調整するルールはv76まで確認済み
+        // Unicornの無効化・調整するルールはv78まで確認済み
         // ファイル名のケースはものによって異なる（関数はローワーキャメルケース、クラスはアッパーキャメルケースなど）ので無効化
         'unicorn/filename-case': 'off',
         // Array.prototype.forEach() を使うのは理にかなっているので無効化
