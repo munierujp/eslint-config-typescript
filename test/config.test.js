@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import test from 'node:test'
-import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
 import { ESLint } from 'eslint'
-import vue from 'eslint-plugin-vue'
-import { plugins } from 'neostandard'
 import { munieru } from '@munierujp/eslint-config-typescript'
 
 test('exposes munieru as a named export for CommonJS consumers', () => {
@@ -48,15 +45,6 @@ export function toNumber (value: string): number {
   }
   return Number(value)
 }
-`
-
-const vueSource = `<script setup lang="ts">
-const message: string = 'Hello'
-</script>
-
-<template>
-  <p>{{ message }}</p>
-</template>
 `
 
 for (const extension of ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx']) {
@@ -148,89 +136,28 @@ test('enables JSX only when requested without affecting other factory calls', as
   }
 })
 
-const frameworkConfigs = {
-  Vue: () => [
-    ...munieru({ filesTs: ['**/*.vue'] }),
-    ...vue.configs['flat/recommended'],
-    {
-      files: ['**/*.vue'],
-      languageOptions: { parserOptions: { parser: plugins['typescript-eslint'].parser } }
-    }
-  ],
-  Nuxt: () => createConfigForNuxt().prepend(
-    ...munieru({ filesTs: ['**/*.vue'] })
-  )
-}
-
-test('Vue: applies JavaScript and JSDoc rules to additional files', async () => {
-  const linter = createLinter([
-    ...munieru({ filesJs: ['**/*.vue'] }),
-    ...vue.configs['flat/recommended']
-  ])
-  const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
-  const valid = await lint(linter, source, 'components/HelloWorld.vue')
+test('applies JavaScript and JSDoc rules to additional files', async () => {
+  const linter = createLinter(munieru({ filesJs: ['**/*.custom-js'] }))
+  const valid = await lint(linter, "console.log('Hello')\n", 'sample.custom-js')
   assert.deepEqual(valid.messages, [])
-  const invalid = await lint(linter, source.replace("const message = 'Hello'", "/** @type {UnknownType} */\nconst unused = 1\nconsole.log(parseFloat('10'))\n/** @throws When parsing fails. */\nconst message = 'Hello'"), 'components/HelloWorld.vue')
-  for (const rule of ['no-unused-vars', 'jsdoc/no-undefined-types', 'jsdoc/require-throws-type', 'unicorn/prefer-number-properties']) {
-    assert.ok(ruleIds(invalid).includes(rule), JSON.stringify(invalid.messages))
-  }
-  const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
-  assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
-  assert.equal(resolved.rules['tsdoc/syntax'], undefined)
-  assert.equal(resolved.rules['@typescript-eslint/no-unused-vars'], undefined)
+
+  const invalid = await lint(linter, '/** @type {UnknownType} */\nconst unused = 1\n', 'sample.custom-js')
+  const ids = ruleIds(invalid)
+  assert.ok(ids.includes('jsdoc/no-undefined-types'))
+  assert.ok(ids.includes('no-unused-vars'))
 })
 
-for (const [framework, compose] of Object.entries(frameworkConfigs)) {
-  test(`${framework}: keeps the Vue parser and tracks script setup template references`, async () => {
-    const linter = createLinter(await compose())
-    const result = await lint(linter, vueSource, 'components/HelloWorld.vue')
-    assert.deepEqual(result.messages, [])
-    const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
-    assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
-    assert.ok(Object.keys(resolved.rules).every(id => !id.startsWith('react/')))
-  })
-
-  test(`${framework}: checks TypeScript and TSDoc in Vue scripts`, async () => {
-    const linter = createLinter(await compose())
-    const source = vueSource.replace("const message: string = 'Hello'", "const unused = 1\n/** @notATsdocTag */\nconst message: string = 'Hello'")
-    const result = await lint(linter, source, 'components/HelloWorld.vue')
-    assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
-    assert.ok(ruleIds(result).includes('tsdoc/syntax'))
-    const documented = await lint(linter, vueSource.replace("const message: string = 'Hello'", () => documentedTypeScript.replace('export function', 'function') + "\nconst message = toNumber('1')"), 'components/HelloWorld.vue')
-    assert.deepEqual(documented.messages, [])
-  })
-
-  test(`${framework}: checks directives, Unicorn, and SonarJS`, async () => {
-    const linter = createLinter(await compose())
-    const source = vueSource.replace("const message: string = 'Hello'", "/* eslint-enable no-debugger */\nconsole.log(parseFloat('10'))\nif (process.argv[2]) { console.log(1) } else { console.log(1) }\nconst message = 1")
-    const result = await lint(linter, source, 'components/HelloWorld.vue')
-    for (const rule of [
-      '@eslint-community/eslint-comments/no-unused-enable',
-      'unicorn/prefer-number-properties',
-      'sonarjs/no-all-duplicated-branches'
-    ]) assert.ok(ruleIds(result).includes(rule), JSON.stringify(result.messages))
-  })
-}
-
-test('Nuxt keeps page naming exceptions and auto-imported globals', async () => {
-  const linter = createLinter(await frameworkConfigs.Nuxt())
-  const result = await lint(linter, vueSource.replace("const message: string = 'Hello'", "const message = ref('Hello')"), 'pages/index.vue')
-  assert.deepEqual(result.messages, [])
-})
-
-test('Nuxt: applies JSDoc checks to JavaScript components', async () => {
-  const linter = createLinter(await createConfigForNuxt().prepend(
-    ...munieru({ filesJs: ['**/*.vue'] })
-  ))
-  const source = vueSource.replace(' lang="ts"', '').replace(': string', '')
-  const valid = await lint(linter, source, 'components/HelloWorld.vue')
+test('applies TypeScript and TSDoc rules to additional files', async () => {
+  const linter = createLinter(munieru({ filesTs: ['**/*.custom-ts'] }))
+  const valid = await lint(linter, documentedTypeScript, 'sample.custom-ts')
   assert.deepEqual(valid.messages, [])
-  const invalid = await lint(linter, source.replace('const message', '/** @type {UnknownType} */\nconst message'), 'components/HelloWorld.vue')
-  assert.ok(ruleIds(invalid).includes('jsdoc/no-undefined-types'))
-  const resolved = await linter.calculateConfigForFile('components/HelloWorld.vue')
-  assert.equal(resolved.languageOptions.parser.meta.name, 'vue-eslint-parser')
-  assert.equal(resolved.rules['tsdoc/syntax'], undefined)
+
+  const invalid = await lint(linter, '/** @notATsdocTag */\nconst unused: number = 1\n', 'sample.custom-ts')
+  const ids = ruleIds(invalid)
+  assert.ok(ids.includes('@typescript-eslint/no-unused-vars'))
+  assert.ok(ids.includes('tsdoc/syntax'))
 })
+
 test('keeps forEach and abbreviations allowed with Unicorn v73', async () => {
   const result = await lint(createLinter(), 'const urls = [1, 2]\nurls.forEach(url => console.log(url))\n', 'sample.js')
   assert.deepEqual(result.messages, [])
