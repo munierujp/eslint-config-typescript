@@ -13,8 +13,8 @@ import { neostandard } from 'neostandard'
  * @returns {import('eslint').Linter.Config[]} 利用先の設定と組み合わせるFlat Config
  */
 export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...jsx ? ['**/*.jsx'] : [], ...filesJs]
-  const tsFiles = ['**/*.{ts,mts,cts}', ...jsx ? ['**/*.tsx'] : [], ...filesTs]
+  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
 
   return defineConfig([
     {
