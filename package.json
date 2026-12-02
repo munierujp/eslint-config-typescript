@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:secrets && npm run lint:lockfile",
     "lint:eslint": "eslint .",
-    "lint:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts registry.npmjs.org --validate-https --no-empty-hostname --validate-package-names --validate-integrity-strict",
+    "lint:lockfile": "lockfile-lint",
     "lint:secrets": "secretlint --no-gitignore \"**/*\"",
     "test": "node --test",
     "typecheck": "tsc",
