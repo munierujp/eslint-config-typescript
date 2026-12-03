@@ -11,6 +11,21 @@
 
 ESLint flat config for TypeScript and JavaScript by Munieru
 
+## Migration
+
+This package has been merged into [@munierujp/eslint-config](https://github.com/munierujp/eslint-config). Replace the dependency and update the import in your ESLint configuration. Set `ts: true` to keep linting TypeScript files. If you use TSX, keep `jsx: true` as well.
+
+```sh
+npm install -D @munierujp/eslint-config
+npm uninstall @munierujp/eslint-config-typescript
+```
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default munieru({ ts: true })
+```
+
 ## ✅ Requirements
 
 - Node.js `^22.22.2 || >=24.15.0`

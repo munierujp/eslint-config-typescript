@@ -11,6 +11,21 @@
 
 ムニエルによるTypeScriptとJavaScript向けのESLint Flat Configです。
 
+## 移行
+
+このパッケージは[@munierujp/eslint-config](https://github.com/munierujp/eslint-config/blob/main/README.ja.md)に統合されました。依存パッケージを切り替え、ESLint設定ファイルの読み込み先を変更してください。TypeScriptファイルを引き続き検査するには`ts: true`を指定します。TSXを使う場合は`jsx: true`も残してください。
+
+```sh
+npm install -D @munierujp/eslint-config
+npm uninstall @munierujp/eslint-config-typescript
+```
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default munieru({ ts: true })
+```
+
 ## ✅ 動作要件
 
 - Node.js `^22.22.2 || >=24.15.0`
