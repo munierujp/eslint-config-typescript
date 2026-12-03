@@ -9,6 +9,9 @@
 
 # @munierujp/eslint-config-typescript
 
+> [!IMPORTANT]
+> このパッケージは[@munierujp/eslint-config](https://github.com/munierujp/eslint-config/blob/main/README.ja.md)に統合されました。
+
 ムニエルによるTypeScriptとJavaScript向けのESLint Flat Configです。
 
 ## ✅ 動作要件

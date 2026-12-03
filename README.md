@@ -9,6 +9,9 @@
 
 # @munierujp/eslint-config-typescript
 
+> [!IMPORTANT]
+> This package has been merged into [@munierujp/eslint-config](https://github.com/munierujp/eslint-config).
+
 ESLint flat config for TypeScript and JavaScript by Munieru
 
 ## ✅ Requirements
