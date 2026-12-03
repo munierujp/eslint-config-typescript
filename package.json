@@ -39,7 +39,7 @@
     "eslint-plugin-package-json": "1.14.0",
     "eslint-plugin-yml": "3.10.0",
     "jiti": "2.7.0",
-    "lockfile-lint": "5.1.0",
+    "lockfile-lint": "5.1.1",
     "secretlint": "14.1.0",
     "typescript": "6.0.3"
   },
